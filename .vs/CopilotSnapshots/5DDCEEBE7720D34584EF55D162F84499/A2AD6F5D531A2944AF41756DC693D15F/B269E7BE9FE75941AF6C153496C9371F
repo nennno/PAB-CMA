@@ -1,0 +1,56 @@
+﻿-- Create database if it does not exist
+IF DB_ID(N'PAB_CMA') IS NULL
+BEGIN
+    PRINT 'Creating database [PAB_CMA]';
+    CREATE DATABASE [PAB_CMA];
+END
+GO
+
+USE [PAB_CMA];
+GO
+
+-- Create ClickHeader table if it does not exist
+IF OBJECT_ID(N'dbo.ClickHeader', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.ClickHeader(
+        ID_MSG nvarchar(100) NOT NULL PRIMARY KEY,
+        SENDER nvarchar(100) NULL,
+        TARGET nvarchar(100) NULL,
+        DT_RICHIESTA datetime NULL
+    );
+END
+GO
+
+-- Create ClickMaterial table if it does not exist
+IF OBJECT_ID(N'dbo.ClickMaterial', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.ClickMaterial(
+        ID_MSG nvarchar(100) NOT NULL,
+        TD nvarchar(100) NOT NULL,
+        DISEGNO nvarchar(100) NULL,
+        PDU nvarchar(100) NULL,
+        GDD nvarchar(100) NULL,
+        DT_EVASIONE datetime NULL,
+        MDR nvarchar(100) NULL,
+        QTA int NULL,
+        AREA_COMP nvarchar(100) NULL,
+        QTA_RECEIVED int NULL,
+        RECEIPT_DATE datetime NULL,
+        MESSAGE_TYPE nvarchar(100) NULL,
+        STATUS nvarchar(50) NULL,
+        CONSTRAINT PK_ClickMaterial PRIMARY KEY (ID_MSG, TD),
+        CONSTRAINT FK_ClickMaterial_ClickHeader FOREIGN KEY (ID_MSG) REFERENCES dbo.ClickHeader(ID_MSG)
+    );
+END
+ELSE
+BEGIN
+    -- Ensure STATUS column exists for upgrades
+    IF NOT EXISTS (
+        SELECT 1 FROM sys.columns c
+        WHERE c.object_id = OBJECT_ID(N'dbo.ClickMaterial') AND c.name = N'STATUS'
+    )
+    BEGIN
+        ALTER TABLE dbo.ClickMaterial ADD STATUS nvarchar(50) NULL;
+    END
+END
+GO

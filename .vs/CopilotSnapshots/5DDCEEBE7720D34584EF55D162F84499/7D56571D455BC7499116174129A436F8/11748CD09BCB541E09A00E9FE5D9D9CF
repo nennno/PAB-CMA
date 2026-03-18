@@ -1,0 +1,84 @@
+﻿<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Configura&ccedil;&otilde;es</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={darkMode:'class'};</script>
+  <script defer src="/js/header.js"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 p-4">
+  <div id="app-header"></div>
+  <div id="toasts" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+  <div class="max-w-2xl mx-auto">
+    <header class="flex items-center justify-between mb-6">
+      <h1 class="text-xl font-semibold">Configura&ccedil;&otilde;es</h1>
+      <a href="/" class="text-sm text-[#243782] hover:underline">Voltar</a>
+    </header>
+
+    <section class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 shadow-sm p-4 sm:p-6 mb-6">
+      <h2 class="font-medium mb-3">Pasta Monitorada</h2>
+      <form id="watchForm" class="space-y-3">
+        <label class="block text-sm">Diret&oacute;rio a monitorar
+          <input id="watchFolder" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#243782]" placeholder="C:/DEV/PAB CMA/Ingestion/WatchFolder" />
+        </label>
+        <button class="px-4 py-2 rounded-lg bg-[#243782] hover:bg-[#243782]/90 text-white">Salvar</button>
+      </form>
+    </section>
+
+    <section class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 shadow-sm p-4 sm:p-6">
+      <h2 class="font-medium mb-3">Senha de Administra&ccedil;&atilde;o</h2>
+      <form id="pwdForm" class="space-y-3">
+        <label class="block text-sm">Nova senha
+          <input id="pwd" type="password" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#243782]" />
+        </label>
+        <button class="px-4 py-2 rounded-lg bg-[#243782] hover:bg-[#243782]/90 text-white">Atualizar Senha</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    (function ensureHeader(){
+      if (window.AppHeader && AppHeader.loadHeader) { AppHeader.loadHeader('Configura&ccedil;&otilde;es'); }
+      else document.addEventListener('appheader:ready', () => AppHeader.loadHeader('Configura&ccedil;&otilde;es'), { once: true });
+    })();
+
+    function showToast(kind, text){
+      const c = document.getElementById('toasts'); if(!c) return;
+      const base = 'rounded-lg shadow-lg px-4 py-3 text-sm text-white transform transition-all duration-300 opacity-0 -translate-y-2';
+      const color = kind==='success'?'bg-[#006e6a]':kind==='warn'?'bg-[#ef7d00]':'bg-[#e42313]';
+      const el = document.createElement('div'); el.className = `${base} ${color}`; el.textContent=text; c.appendChild(el);
+      requestAnimationFrame(()=>{el.classList.remove('opacity-0','-translate-y-2');el.classList.add('opacity-100','translate-y-0');});
+      setTimeout(()=>{el.classList.remove('opacity-100','translate-y-0');el.classList.add('opacity-0','-translate-y-2'); setTimeout(()=>el.remove(),300);},3000);
+    }
+
+    async function loadWatch(){
+      const res = await fetch('/api/settings/watch-folder');
+      if (res.ok){
+        const data = await res.json();
+        document.getElementById('watchFolder').value = data.watchFolder || '';
+      }
+    }
+
+    document.getElementById('watchForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const watchFolder = document.getElementById('watchFolder').value.trim();
+      const res = await fetch('/api/settings/watch-folder', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ watchFolder })});
+      if(res.ok) showToast('success','Salvo com sucesso.'); else showToast('error','Falha ao salvar.');
+    });
+
+    document.getElementById('pwdForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const password = document.getElementById('pwd').value;
+      const res = await fetch('/api/auth/set-password', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ password })});
+      if(res.ok) showToast('success','Senha atualizada.'); else showToast('error','Falha ao atualizar.');
+      document.getElementById('pwd').value='';
+    });
+
+    loadWatch();
+  </script>
+</body>
+</html>

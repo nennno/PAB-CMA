@@ -1,0 +1,23 @@
+﻿CREATE TABLE IF NOT EXISTS dbo.ClickHeader(
+    ID_MSG nvarchar(100) NOT NULL PRIMARY KEY,
+    SENDER nvarchar(100) NULL,
+    TARGET nvarchar(100) NULL,
+    DT_RICHIESTA datetime NULL
+);
+
+CREATE TABLE IF NOT EXISTS dbo.ClickMaterial(
+    ID_MSG nvarchar(100) NOT NULL,
+    TD nvarchar(100) NOT NULL,
+    DISEGNO nvarchar(100) NULL,
+    PDU nvarchar(100) NULL,
+    GDD nvarchar(100) NULL,
+    DT_EVASIONE datetime NULL,
+    MDR nvarchar(100) NULL,
+    QTA int NULL,
+    AREA_COMP nvarchar(100) NULL,
+    QTA_RECEIVED int NULL,
+    RECEIPT_DATE datetime NULL,
+    MESSAGE_TYPE nvarchar(100) NULL,
+    CONSTRAINT PK_ClickMaterial PRIMARY KEY (ID_MSG, TD),
+    CONSTRAINT FK_ClickMaterial_ClickHeader FOREIGN KEY (ID_MSG) REFERENCES dbo.ClickHeader(ID_MSG)
+);

@@ -1,0 +1,9 @@
+﻿namespace PAB.CMA;
+
+public class PrintingOptions
+{
+    public bool Enabled { get; set; } = false;
+    public string? PrinterIp { get; set; }
+    public int Port { get; set; } = 9100; // Raw TCP for Zebra
+    public int Copies { get; set; } = 1;
+}

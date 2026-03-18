@@ -1,0 +1,73 @@
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using Serilog;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.StaticFiles;
+
+namespace PAB.CMA;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        var builder = Host.CreateApplicationBuilder(args);
+
+        // Configuration
+        builder.Configuration.AddJsonFile("appsettings.json", optional: true, reloadOnChange: true);
+
+        // Configure Serilog as logging provider
+        Log.Logger = new LoggerConfiguration()
+            .ReadFrom.Configuration(builder.Configuration)
+            .CreateLogger();
+        builder.Logging.ClearProviders();
+        builder.Logging.AddSerilog(Log.Logger, dispose: true);
+
+        // Options
+        builder.Services.Configure<IngestionOptions>(builder.Configuration.GetSection("Ingestion"));
+        builder.Services.Configure<DatabaseOptions>(opt =>
+        {
+            opt.ConnectionString = builder.Configuration.GetConnectionString("Default");
+        });
+        builder.Services.Configure<PrintingOptions>(builder.Configuration.GetSection("Printing"));
+
+        // Services
+        builder.Services.AddHostedService<Worker>();
+        builder.Services.AddSingleton<FileIngestionService>();
+        builder.Services.AddSingleton<ClickXmlParser>();
+        builder.Services.AddSingleton<ClickRepository>();
+        builder.Services.AddSingleton<FileMover>();
+        builder.Services.AddSingleton<ILabelPrinter, ZebraZplLabelPrinter>();
+
+        var connStr = builder.Configuration.GetConnectionString("Default");
+        builder.Services.AddSingleton<IConnectionFactory>(_ => new SqlConnectionFactory(connStr!));
+        builder.Services.AddSingleton<IClickDbExecutor, DapperClickDbExecutor>();
+
+        // Build background host first
+        var host = builder.Build();
+
+        // Start web app alongside worker
+        var webBuilder = Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder(args);
+        var app = webBuilder.Build();
+
+        app.MapLabelApi();
+        app.UseDefaultFiles();
+        app.UseStaticFiles();
+
+        var webTask = app.RunAsync();
+
+        try
+        {
+            host.Run();
+        }
+        catch (Exception ex)
+        {
+            Log.Fatal(ex, "Host terminated unexpectedly");
+        }
+        finally
+        {
+            Log.CloseAndFlush();
+        }
+    }
+}

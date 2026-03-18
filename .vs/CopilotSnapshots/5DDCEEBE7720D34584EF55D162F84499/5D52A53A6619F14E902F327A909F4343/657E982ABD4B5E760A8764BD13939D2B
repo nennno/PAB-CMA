@@ -1,0 +1,57 @@
+﻿using System.Data;
+using Dapper;
+using Microsoft.Extensions.Options;
+
+namespace PAB.CMA;
+
+public class ClickRepository
+{
+    private readonly ILogger<ClickRepository> _logger;
+    private readonly IClickDbExecutor _executor;
+
+    public ClickRepository(IClickDbExecutor executor, ILogger<ClickRepository> logger)
+    {
+        _executor = executor;
+        _logger = logger;
+    }
+
+    public async Task UpsertAsync(ClickHeader header, IEnumerable<ClickMaterial> materials, CancellationToken ct)
+    {
+        await _executor.ExecuteInTransactionAsync(async (conn, tx) =>
+        {
+            await UpsertHeaderAsync(conn, tx, header, ct);
+            foreach (var m in materials)
+            {
+                await UpsertMaterialAsync(conn, tx, m, ct);
+            }
+        }, ct);
+    }
+
+    private static async Task UpsertHeaderAsync(IDbConnection conn, IDbTransaction tx, ClickHeader header, CancellationToken ct)
+    {
+        const string sql = @"
+MERGE dbo.ClickHeader AS target
+USING (SELECT @ID_MSG AS ID_MSG) AS source
+ON (target.ID_MSG = source.ID_MSG)
+WHEN MATCHED THEN UPDATE SET SENDER = @SENDER, TARGET = @TARGET, DT_RICHIESTA = @DT_RICHIESTA
+WHEN NOT MATCHED THEN INSERT (ID_MSG, SENDER, TARGET, DT_RICHIESTA) VALUES (@ID_MSG, @SENDER, @TARGET, @DT_RICHIESTA);";
+        await conn.ExecuteAsync(new CommandDefinition(sql, header, tx, cancellationToken: ct));
+    }
+
+    private static async Task UpsertMaterialAsync(IDbConnection conn, IDbTransaction tx, ClickMaterial mat, CancellationToken ct)
+    {
+        const string sql = @"
+MERGE dbo.ClickMaterial AS target
+USING (SELECT @ID_MSG AS ID_MSG, @TD AS TD) AS source
+ON (target.ID_MSG = source.ID_MSG AND target.TD = source.TD)
+WHEN MATCHED THEN UPDATE SET DISEGNO=@DISEGNO, PDU=@PDU, GDD=@GDD, DT_EVASIONE=@DT_EVASIONE, MDR=@MDR, QTA=@QTA, AREA_COMP=@AREA_COMP, QTA_RECEIVED=@QTA_RECEIVED, RECEIPT_DATE=@RECEIPT_DATE, MESSAGE_TYPE=@MESSAGE_TYPE, STATUS=@STATUS
+WHEN NOT MATCHED THEN INSERT (ID_MSG, TD, DISEGNO, PDU, GDD, DT_EVASIONE, MDR, QTA, AREA_COMP, QTA_RECEIVED, RECEIPT_DATE, MESSAGE_TYPE, STATUS)
+VALUES (@ID_MSG, @TD, @DISEGNO, @PDU, @GDD, @DT_EVASIONE, @MDR, @QTA, @AREA_COMP, @QTA_RECEIVED, @RECEIPT_DATE, @MESSAGE_TYPE, @STATUS);";
+        await conn.ExecuteAsync(new CommandDefinition(sql, mat, tx, cancellationToken: ct));
+    }
+}
+
+public class DatabaseOptions
+{
+    public string? ConnectionString { get; set; }
+}

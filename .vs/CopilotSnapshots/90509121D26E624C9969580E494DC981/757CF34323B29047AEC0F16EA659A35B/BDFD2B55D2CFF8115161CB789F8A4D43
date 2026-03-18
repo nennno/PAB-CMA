@@ -1,0 +1,395 @@
+﻿<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Configura&ccedil;&otilde;es</title>
+  <script src="/vendor/tailwindcss.min.js"></script>
+  <script>tailwind.config={darkMode:'class'};</script>
+  <script defer src="/js/header.js"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 p-4">
+  <div id="app-header"></div>
+  <div id="toasts" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+  <div class="max-w-5xl mx-auto">
+    <header class="flex items-center justify-between mb-6">
+      <h1 class="text-xl font-semibold">Configura&ccedil;&otilde;es</h1>
+      <a href="/" class="text-sm text-[#243782] hover:underline">Voltar</a>
+    </header>
+
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <!-- Pasta monitorada -->
+      <section class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 shadow-sm p-4 sm:p-6">
+        <h2 class="font-medium mb-3">Pasta Monitorada</h2>
+        <form id="watchForm" class="space-y-3">
+          <label class="block text-sm">Diret&oacute;rio a monitorar
+            <input id="watchFolder" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#243782]" placeholder="C:/DEV/PAB CMA/Ingestion/WatchFolder" />
+          </label>
+          <button class="px-4 py-2 rounded-lg bg-[#243782] hover:bg-[#243782]/90 text-white">Salvar</button>
+        </form>
+      </section>
+
+      <!-- Senha admin -->
+      <section class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 shadow-sm p-4 sm:p-6">
+        <h2 class="font-medium mb-3">Senha de Administra&ccedil;&atilde;o</h2>
+        <form id="pwdForm" class="space-y-3">
+          <label class="block text-sm">Nova senha
+            <input id="pwd" type="password" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#243782]" />
+          </label>
+          <button class="px-4 py-2 rounded-lg bg-[#243782] hover:bg-[#243782]/90 text-white">Atualizar Senha</button>
+        </form>
+      </section>
+
+      <!-- Reten&ccedil;&atilde;o de arquivos e logs -->
+      <section class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 shadow-sm p-4 sm:p-6">
+        <h2 class="font-medium mb-3">Reten&ccedil;&atilde;o de Arquivos</h2>
+        <form id="retForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+          <label class="block text-sm">Dias de reten&ccedil;&atilde;o (processados/erro)
+            <input id="ret-processed" type="number" min="0" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#243782]" placeholder="Ex.: 7" />
+          </label>
+          <label class="block text-sm">Dias de reten&ccedil;&atilde;o (logs)
+            <input id="ret-logs" type="number" min="0" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#243782]" placeholder="Ex.: 14" />
+          </label>
+          <div class="sm:col-span-2"><button class="px-4 py-2 rounded-lg bg-[#243782] hover:bg-[#243782]/90 text-white">Salvar</button></div>
+        </form>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Defina 0 para desabilitar a limpeza autom&aacute;tica.</p>
+      </section>
+
+      <!-- Configura&ccedil;&atilde;o de impressoras -->
+      <section class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 shadow-sm p-4 sm:p-6">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-medium">Impressoras por TARGET</h2>
+          <div class="flex gap-2">
+            <button id="p-new" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600">Novo</button>
+            <button id="p-delete" class="px-3 py-2 rounded-lg border border-[#e42313] text-[#e42313] hover:bg-[#e42313]/10 disabled:opacity-40" disabled>Excluir</button>
+          </div>
+        </div>
+        <form id="p-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end mb-4">
+          <label class="block text-sm lg:col-span-1">TARGET
+            <input id="p-target" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#243782]" placeholder="0031514" />
+          </label>
+          <label class="block text-sm lg:col-span-2">Empresa
+            <input id="p-company" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#243782]" placeholder="CMA WELDING" />
+          </label>
+          <label class="block text-sm lg:col-span-2">IP da Impressora
+            <input id="p-ip" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#243782]" placeholder="192.168.0.50" />
+          </label>
+          <label class="block text-sm lg:col-span-1">Porta
+            <input id="p-port" type="number" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#243782]" placeholder="9100" />
+          </label>
+          <label class="block text-sm lg:col-span-1">C&oacute;pias
+            <input id="p-copies" type="number" min="1" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#243782]" placeholder="1" />
+          </label>
+          <label class="inline-flex items-center gap-2 text-sm lg:col-span-1">
+            <input id="p-enabled" type="checkbox" class="rounded border-slate-300 text-[#243782] focus:ring-[#243782]" /> Ativo
+          </label>
+          <div class="lg:col-span-2"></div>
+          <button class="lg:col-span-1 px-4 py-2 rounded-lg bg-[#243782] hover:bg-[#243782]/90 text-white">Salvar</button>
+        </form>
+
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-sm">
+            <thead class="text-slate-500 dark:text-slate-300">
+              <tr class="border-b border-slate-100 dark:border-slate-800">
+                <th class="px-3 py-2 text-left font-medium">TARGET</th>
+                <th class="px-3 py-2 text-left font-medium">Empresa</th>
+                <th class="px-3 py-2 text-left font-medium">IP</th>
+                <th class="px-3 py-2 text-left font-medium">Porta</th>
+                <th class="px-3 py-2 text-left font-medium">C&oacute;pias</th>
+                <th class="px-3 py-2 text-left font-medium">Ativo</th>
+                <th class="px-3 py-2 text-left font-medium"></th>
+              </tr>
+            </thead>
+            <tbody id="p-rows" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Exceções de Impressão por Part Number -->
+      <section class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 shadow-sm p-4 sm:p-6">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-medium">Exce&ccedil;&otilde;es de Impress&atilde;o por Part Number</h2>
+          <div class="flex gap-2">
+            <button id="pn-new" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600">Novo</button>
+            <button id="pn-delete" class="px-3 py-2 rounded-lg border border-[#e42313] text-[#e42313] hover:bg-[#e42313]/10 disabled:opacity-40" disabled>Excluir</button>
+          </div>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">Se um Part Number (PN) estiver cadastrado aqui, a etiqueta ser&aacute; enviada para a impressora da empresa selecionada, ignorando a l&oacute;gica padr&atilde;o de TARGET.</p>
+        <form id="pn-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end mb-4">
+          <label class="block text-sm lg:col-span-2">Part Number (PN)
+            <input id="pn-partNumber" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#243782]" placeholder="ABC-12345" />
+          </label>
+          <label class="block text-sm lg:col-span-2">Empresa / Impressora
+            <select id="pn-target" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#243782]">
+              <option value="">Selecione...</option>
+            </select>
+          </label>
+          <label class="block text-sm lg:col-span-1">C&oacute;pias
+            <input id="pn-copies" type="number" min="1" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#243782]" placeholder="1" />
+          </label>
+          <label class="inline-flex items-center gap-2 text-sm lg:col-span-1">
+            <input id="pn-enabled" type="checkbox" class="rounded border-slate-300 text-[#243782] focus:ring-[#243782]" /> Ativo
+          </label>
+          <div class="lg:col-span-4"></div>
+          <button class="lg:col-span-1 px-4 py-2 rounded-lg bg-[#243782] hover:bg-[#243782]/90 text-white">Salvar</button>
+        </form>
+
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-sm">
+            <thead class="text-slate-500 dark:text-slate-300">
+              <tr class="border-b border-slate-100 dark:border-slate-800">
+                <th class="px-3 py-2 text-left font-medium">Part Number</th>
+                <th class="px-3 py-2 text-left font-medium">Empresa</th>
+                <th class="px-3 py-2 text-left font-medium">IP</th>
+                <th class="px-3 py-2 text-left font-medium">Porta</th>
+                <th class="px-3 py-2 text-left font-medium">C&oacute;pias</th>
+                <th class="px-3 py-2 text-left font-medium">Ativo</th>
+                <th class="px-3 py-2 text-left font-medium"></th>
+              </tr>
+            </thead>
+            <tbody id="pn-rows" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="app-footer"></div>
+
+  <script>
+    (function ensureHeader(){
+      if (window.AppHeader && AppHeader.loadHeader) { AppHeader.loadHeader('Configura&ccedil;&otilde;es'); AppHeader.loadFooter(); }
+      else document.addEventListener('appheader:ready', () => { AppHeader.loadHeader('Configura&ccedil;&otilde;es'); AppHeader.loadFooter(); }, { once: true });
+    })();
+
+    function showToast(kind, text){
+      const c = document.getElementById('toasts'); if(!c) return;
+      const base = 'rounded-lg shadow-lg px-4 py-3 text-sm text-white transform transition-all duration-300 opacity-0 -translate-y-2';
+      const color = kind==='success'?'bg-[#006e6a]':kind==='warn'?'bg-[#ef7d00]':'bg-[#e42313]';
+      const el = document.createElement('div'); el.className = `${base} ${color}`; el.textContent=text; c.appendChild(el);
+      requestAnimationFrame(()=>{el.classList.remove('opacity-0','-translate-y-2');el.classList.add('opacity-100','translate-y-0');});
+      setTimeout(()=>{el.classList.remove('opacity-100','translate-y-0');el.classList.add('opacity-0','-translate-y-2'); setTimeout(()=>el.remove(),300);},3000);
+    }
+
+    async function loadWatch(){
+      const res = await fetch('/api/settings/watch-folder');
+      if (res.ok){ const data = await res.json(); document.getElementById('watchFolder').value = data.watchFolder || ''; }
+    }
+
+    // retention
+    async function loadRetention(){
+      const res = await fetch('/api/settings/retention');
+      if(res.ok){ const d = await res.json(); document.getElementById('ret-processed').value = d.processedDays || 0; document.getElementById('ret-logs').value = d.logDays || 0; }
+    }
+
+    document.getElementById('watchForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const watchFolder = document.getElementById('watchFolder').value.trim();
+      const res = await fetch('/api/settings/watch-folder', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ watchFolder })});
+      if(res.ok) showToast('success','Salvo com sucesso.'); else showToast('error','Falha ao salvar.');
+    });
+
+    document.getElementById('pwdForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const password = document.getElementById('pwd').value;
+      const res = await fetch('/api/auth/set-password', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ password })});
+      if(res.ok) showToast('success','Senha atualizada.'); else showToast('error','Falha ao atualizar.');
+      document.getElementById('pwd').value='';
+    });
+
+    // Impressoras
+    let printers = [];
+    const pForm = document.getElementById('p-form');
+    const pRows = document.getElementById('p-rows');
+    const pNew = document.getElementById('p-new');
+    const pDelete = document.getElementById('p-delete');
+
+    function getForm(){
+      return {
+        TARGET: document.getElementById('p-target').value.trim(),
+        CompanyName: document.getElementById('p-company').value.trim(),
+        PrinterIp: document.getElementById('p-ip').value.trim(),
+        Port: parseInt(document.getElementById('p-port').value || '9100', 10),
+        Copies: parseInt(document.getElementById('p-copies').value || '1', 10),
+        Enabled: document.getElementById('p-enabled').checked
+      };
+    }
+    function setForm(m){
+      document.getElementById('p-target').value = m?.TARGET || m?.target || '';
+      document.getElementById('p-company').value = m?.CompanyName || m?.companyName || '';
+      document.getElementById('p-ip').value = m?.PrinterIp || m?.printerIp || '';
+      document.getElementById('p-port').value = (m?.Port ?? m?.port ?? 9100);
+      document.getElementById('p-copies').value = (m?.Copies ?? m?.copies ?? 1);
+      document.getElementById('p-enabled').checked = !!(m?.Enabled ?? m?.enabled);
+      pDelete.disabled = !(m && (m.TARGET || m.target));
+    }
+    function renderPrinters(){
+      pRows.innerHTML = '';
+      printers.forEach(p => {
+        const tg = p.TARGET ?? p.target;
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/60 dark:hover:bg-slate-800/60';
+        tr.innerHTML = `
+          <td class="px-3 py-2">${tg}</td>
+          <td class="px-3 py-2">${p.CompanyName ?? p.companyName ?? ''}</td>
+          <td class="px-3 py-2">${p.PrinterIp ?? p.printerIp ?? ''}</td>
+          <td class="px-3 py-2">${p.Port ?? p.port ?? ''}</td>
+          <td class="px-3 py-2">${p.Copies ?? p.copies ?? ''}</td>
+          <td class="px-3 py-2">${(p.Enabled ?? p.enabled) ? 'Sim' : 'Não'}</td>
+          <td class="px-3 py-2">
+            <button data-action="edit" data-target="${tg}" class="px-2 py-1 rounded border border-slate-300 dark:border-slate-600">Editar</button>
+          </td>`;
+        pRows.appendChild(tr);
+      });
+    }
+    async function loadPrinters(){
+      const res = await fetch('/api/printers');
+      const raw = res.ok ? await res.json() : [];
+      printers = raw.map(p => ({
+        TARGET: p.TARGET ?? p.target,
+        CompanyName: p.CompanyName ?? p.companyName,
+        PrinterIp: p.PrinterIp ?? p.printerIp,
+        Port: p.Port ?? p.port,
+        Copies: p.Copies ?? p.copies,
+        Enabled: (p.Enabled ?? p.enabled) ? true : false
+      }));
+      renderPrinters();
+    }
+
+    pForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const m = getForm();
+      if(!m.TARGET){ showToast('error','TARGET é obrigatório.'); return; }
+      if(!m.PrinterIp){ showToast('error','IP é obrigatório.'); return; }
+      const body = { target: m.TARGET, companyName: m.CompanyName, printerIp: m.PrinterIp, port: m.Port, copies: m.Copies, enabled: m.Enabled };
+      const res = await fetch('/api/printers', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+      if(res.ok){ showToast('success','Impressora salva.'); setForm(null); loadPrinters(); }
+      else showToast('error','Falha ao salvar impressora.');
+    });
+
+    pRows.addEventListener('click', (e)=>{
+      const btn = e.target.closest('button'); if(!btn) return;
+      const action = btn.getAttribute('data-action');
+      const target = btn.getAttribute('data-target');
+      const rec = printers.find(x=> (x.TARGET ?? x.target) === target);
+      if(action==='edit'){ setForm(rec); }
+    });
+
+    pNew.addEventListener('click', (e)=>{ e.preventDefault(); setForm(null); });
+
+    pDelete.addEventListener('click', async (e)=>{
+      e.preventDefault();
+      const target = document.getElementById('p-target').value.trim();
+      if(!target) return;
+      if(!confirm(`Excluir configurações do TARGET ${target}?`)) return;
+      const res = await fetch(`/api/printers/${encodeURIComponent(target)}`, { method:'DELETE' });
+      if(res.ok){ showToast('success','Excluído.'); setForm(null); loadPrinters(); }
+      else showToast('error','Falha ao excluir.');
+    });
+
+    // Retention save
+    document.getElementById('retForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const processedDays = parseInt(document.getElementById('ret-processed').value || '0', 10);
+      const logDays = parseInt(document.getElementById('ret-logs').value || '0', 10);
+      const res = await fetch('/api/settings/retention', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ processedDays, logDays })});
+      if (res.ok) showToast('success','Retenções salvas.'); else showToast('error','Falha ao salvar retenções.');
+    });
+
+    // PN Exceptions
+    let pnExceptions = [];
+    const pnForm = document.getElementById('pn-form');
+    const pnRows = document.getElementById('pn-rows');
+    const pnNew = document.getElementById('pn-new');
+    const pnDelete = document.getElementById('pn-delete');
+
+    function getPnForm(){
+      return {
+        PartNumber: document.getElementById('pn-partNumber').value.trim(),
+        PrinterIp: document.getElementById('pn-ip').value.trim(),
+        Port: parseInt(document.getElementById('pn-port').value || '9100', 10),
+        Copies: parseInt(document.getElementById('pn-copies').value || '1', 10),
+        Enabled: document.getElementById('pn-enabled').checked
+      };
+    }
+    function setPnForm(m){
+      document.getElementById('pn-partNumber').value = m?.PartNumber ?? m?.partNumber ?? '';
+      document.getElementById('pn-target').value = m?.target ?? '';
+      document.getElementById('pn-copies').value = (m?.Copies ?? m?.copies ?? 1);
+      document.getElementById('pn-enabled').checked = !!(m?.Enabled ?? m?.enabled);
+      pnDelete.disabled = !(m && (m.PartNumber || m.partNumber));
+    }
+    function renderPnExceptions(){
+      pnRows.innerHTML = '';
+      pnExceptions.forEach(p => {
+        const pn = p.PartNumber ?? p.partNumber;
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/60 dark:hover:bg-slate-800/60';
+        tr.innerHTML = `
+          <td class="px-3 py-2">${pn}</td>
+          <td class="px-3 py-2">${p.CompanyName ?? p.companyName ?? ''}</td>
+          <td class="px-3 py-2">${p.PrinterIp ?? p.printerIp ?? ''}</td>
+          <td class="px-3 py-2">${p.Port ?? p.port ?? ''}</td>
+          <td class="px-3 py-2">${p.Copies ?? p.copies ?? ''}</td>
+          <td class="px-3 py-2">${(p.Enabled ?? p.enabled) ? 'Sim' : 'Não'}</td>
+          <td class="px-3 py-2">
+            <button data-action="edit-pn" data-pn="${pn}" class="px-2 py-1 rounded border border-slate-300 dark:border-slate-600">Editar</button>
+          </td>`;
+        pnRows.appendChild(tr);
+      });
+    }
+    async function loadPnExceptions(){
+      const res = await fetch('/api/printer-pn-exceptions');
+      const raw = res.ok ? await res.json() : [];
+      pnExceptions = raw.map(p => ({
+        PartNumber: p.PartNumber ?? p.partNumber,
+        PrinterIp: p.PrinterIp ?? p.printerIp,
+        Port: p.Port ?? p.port,
+        Copies: p.Copies ?? p.copies,
+        Enabled: (p.Enabled ?? p.enabled) ? true : false
+      }));
+      renderPnExceptions();
+    }
+
+    pnForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const m = getPnForm();
+      if(!m.PartNumber){ showToast('error','Part Number é obrigatório.'); return; }
+      if(!m.PrinterIp){ showToast('error','IP é obrigatório.'); return; }
+      const body = { partNumber: m.PartNumber, printerIp: m.PrinterIp, port: m.Port, copies: m.Copies, enabled: m.Enabled };
+      const res = await fetch('/api/printer-pn-exceptions', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+      if(res.ok){ showToast('success','Exceção salva.'); setPnForm(null); loadPnExceptions(); }
+      else showToast('error','Falha ao salvar exceção.');
+    });
+
+    pnRows.addEventListener('click', (e)=>{
+      const btn = e.target.closest('button'); if(!btn) return;
+      const action = btn.getAttribute('data-action');
+      const pn = btn.getAttribute('data-pn');
+      if(action==='edit-pn'){
+        const rec = pnExceptions.find(x=> (x.PartNumber ?? x.partNumber) === pn);
+        setPnForm(rec);
+      }
+    });
+
+    pnNew.addEventListener('click', (e)=>{ e.preventDefault(); setPnForm(null); });
+
+    pnDelete.addEventListener('click', async (e)=>{
+      e.preventDefault();
+      const pn = document.getElementById('pn-partNumber').value.trim();
+      if(!pn) return;
+      if(!confirm(`Excluir exceção do Part Number ${pn}?`)) return;
+      const res = await fetch(`/api/printer-pn-exceptions/${encodeURIComponent(pn)}`, { method:'DELETE' });
+      if(res.ok){ showToast('success','Excluído.'); setPnForm(null); loadPnExceptions(); }
+      else showToast('error','Falha ao excluir.');
+    });
+
+    loadWatch();
+    loadRetention();
+    loadPrinters();
+    loadPnExceptions();
+  </script>
+</body>
+</html>

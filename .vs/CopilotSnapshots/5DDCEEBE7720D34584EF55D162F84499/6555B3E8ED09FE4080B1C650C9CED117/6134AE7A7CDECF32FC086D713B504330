@@ -1,0 +1,68 @@
+﻿using Dapper;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Routing;
+
+namespace PAB.CMA;
+
+public static class WebApiModule
+{
+    public static void MapLabelApi(this IEndpointRouteBuilder endpoints)
+    {
+        endpoints.MapGet("/api/labels", async (IConnectionFactory cf) =>
+        {
+            using var conn = cf.Create();
+            var sql = @"SELECT TOP 200 m.ID_MSG, m.TD, m.DISEGNO, m.PDU, m.MDR, m.QTA,
+                                   h.TARGET, pc.CompanyName, h.DT_RICHIESTA,
+                                   COALESCE(m.STATUS, 'Pendente Envio') AS STATUS
+                            FROM dbo.ClickMaterial m
+                            JOIN dbo.ClickHeader h ON h.ID_MSG = m.ID_MSG
+                            LEFT JOIN dbo.PrinterConfig pc ON pc.TARGET = h.TARGET
+                            ORDER BY h.DT_RICHIESTA DESC";
+            var rows = await conn.QueryAsync(sql);
+            return Results.Ok(rows);
+        });
+
+        endpoints.MapPost("/api/labels/reprint", async (LabelReprintRequest req, ClickRepository repo, ILabelPrinter printer, CancellationToken ct) =>
+        {
+            if (string.IsNullOrWhiteSpace(req.ID_MSG) || string.IsNullOrWhiteSpace(req.TD))
+                return Results.BadRequest(new { error = "ID_MSG and TD are required" });
+
+            var result = await repo.GetHeaderAndMaterialAsync(req.ID_MSG, req.TD, ct);
+            if (result is null)
+                return Results.NotFound(new { error = "Label not found" });
+
+            (ClickHeader header, ClickMaterial material) = result.Value;
+            var copies = req.Copies > 0 ? req.Copies : 1;
+            await printer.PrintMaterialLabelAsync(header, material, copies, ct);
+            return Results.Ok(new { ok = true });
+        });
+
+        // Mark TD as sent
+        endpoints.MapPost("/api/labels/send", async (LabelSendRequest req, IConnectionFactory cf) =>
+        {
+            if (string.IsNullOrWhiteSpace(req.TD))
+                return Results.BadRequest(new { error = "TD is required" });
+            using var conn = cf.Create();
+            var sql = "UPDATE dbo.ClickMaterial SET STATUS = @status WHERE TD = @td";
+            var updated = await conn.ExecuteAsync(sql, new { td = req.TD, status = ClickStatuses.Enviado });
+            return Results.Ok(new { ok = true, updated });
+        });
+
+        // Serve the UI pages
+        endpoints.MapGet("/", async context =>
+        {
+            context.Response.ContentType = "text/html; charset=utf-8";
+            await context.Response.SendFileAsync("wwwroot/index.html");
+        });
+
+        endpoints.MapGet("/scan", async context =>
+        {
+            context.Response.ContentType = "text/html; charset=utf-8";
+            await context.Response.SendFileAsync("wwwroot/scan.html");
+        });
+    }
+}
+
+public record LabelReprintRequest(string ID_MSG, string TD, int Copies = 1);
+public record LabelSendRequest(string TD);

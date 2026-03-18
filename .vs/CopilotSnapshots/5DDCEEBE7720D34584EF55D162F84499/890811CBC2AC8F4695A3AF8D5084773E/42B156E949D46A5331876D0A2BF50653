@@ -1,0 +1,68 @@
+﻿<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Configurações</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={darkMode:'class'}</script>
+  <script defer src="/js/header.js"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 p-4">
+  <div id="app-header"></div>
+  <div class="max-w-2xl mx-auto">
+    <header class="flex items-center justify-between mb-6">
+      <h1 class="text-xl font-semibold">Configurações</h1>
+      <a href="/" class="text-sm text-emerald-600 hover:underline">Voltar</a>
+    </header>
+
+    <section class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 shadow-sm p-4 sm:p-6 mb-6">
+      <h2 class="font-medium mb-3">Pasta Monitorada</h2>
+      <form id="watchForm" class="space-y-3">
+        <label class="block text-sm">Diretório a monitorar
+          <input id="watchFolder" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm" placeholder="C:/DEV/PAB CMA/Ingestion/WatchFolder" />
+        </label>
+        <button class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white">Salvar</button>
+      </form>
+    </section>
+
+    <section class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 shadow-sm p-4 sm:p-6">
+      <h2 class="font-medium mb-3">Senha de Administração</h2>
+      <form id="pwdForm" class="space-y-3">
+        <label class="block text-sm">Nova senha
+          <input id="pwd" type="password" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm" />
+        </label>
+        <button class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white">Atualizar Senha</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    (function ensureHeader(){
+      if (window.AppHeader && AppHeader.loadHeader) { AppHeader.loadHeader('Configurações'); }
+      else document.addEventListener('appheader:ready', () => AppHeader.loadHeader('Configurações'), { once: true });
+    })();
+    async function loadWatch(){
+      const res = await fetch('/api/settings/watch-folder');
+      if (res.ok){
+        const data = await res.json();
+        document.getElementById('watchFolder').value = data.watchFolder || '';
+      }
+    }
+    document.getElementById('watchForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const watchFolder = document.getElementById('watchFolder').value.trim();
+      const res = await fetch('/api/settings/watch-folder', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ watchFolder })});
+      alert(res.ok ? 'Salvo.' : 'Falha ao salvar');
+    });
+    document.getElementById('pwdForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const password = document.getElementById('pwd').value;
+      const res = await fetch('/api/auth/set-password', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ password })});
+      alert(res.ok ? 'Senha atualizada.' : 'Falha ao atualizar');
+      document.getElementById('pwd').value='';
+    });
+    loadWatch();
+  </script>
+</body>
+</html>

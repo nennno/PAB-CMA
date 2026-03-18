@@ -1,0 +1,96 @@
+﻿<!doctype html>
+<html lang="pt-br" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Início</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={ darkMode:'class' };</script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="/js/header.js"></script>
+  <script defer src="/js/main.js"></script>
+</head>
+<body class="h-full bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+  <div id="app-header"></div>
+
+  <!-- Toasts container -->
+  <div id="toasts" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+  <main class="pt-4 pb-10">
+    <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
+
+      <!-- Scan Section (Enviar Chamada) -->
+      <div id="scan-section" class="w-full max-w-xl">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 shadow-sm p-4 sm:p-6">
+          <h2 class="text-lg font-semibold mb-3">Enviar Chamada</h2>
+          <label class="block text-sm text-slate-600 dark:text-slate-300">C&oacute;digo TD
+            <input id="scan-td" autofocus placeholder="Ex.: 0012345678" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-3 text-base outline-none focus:ring-2 focus:ring-[#243782] tracking-widest" />
+          </label>
+          <div class="mt-4 flex gap-3">
+            <button id="scan-send" class="px-4 py-2 rounded-lg bg-[#243782] hover:bg-[#243782]/90 text-white">Enviar</button>
+            <button id="scan-clear" class="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700">Limpar</button>
+          </div>
+          <p id="scan-msg" class="mt-4 text-sm"></p>
+        </div>
+      </div>
+
+      <!-- Chamadas Section (Lista/Reimpressão) -->
+      <div id="chamadas-section" class="w-full">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 shadow-sm">
+          <div class="p-4 sm:p-6 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+            <div class="flex-1 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="ch-search" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#243782]" placeholder="Filtro Global" />
+              <select id="ch-targets" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#243782]">
+                <option value="">Todas as Empresas</option>
+              </select>
+              <div class="flex items-center justify-end">
+                <button id="ch-export" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800" title="Exportar para Excel">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <span class="hidden sm:inline">Exportar</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="p-2 sm:p-4">
+            <div class="overflow-x-auto">
+              <table class="min-w-full text-sm">
+                <thead class="text-slate-500 dark:text-slate-300">
+                  <tr class="border-b border-slate-100 dark:border-slate-800">
+                    <th class="px-3 py-2 text-center font-medium">DT_RICHIESTA</th>
+                    <th class="px-3 py-2 text-center font-medium">Empresa</th>
+                    <th class="px-3 py-2 text-center font-medium">TD</th>
+                    <th class="px-3 py-2 text-center font-medium">DISEGNO</th>
+                    <th class="px-3 py-2 text-center font-medium">PDU</th>
+                    <th class="px-3 py-2 text-center font-medium">MDR</th>
+                    <th class="px-3 py-2 text-center font-medium">QTD</th>
+                    <th class="px-3 py-2 text-center font-medium">QTA_RECEIVED</th>
+                    <th class="px-3 py-2 text-center font-medium">STATUS</th>
+                    <th class="px-3 py-2 text-center"></th>
+                  </tr>
+                </thead>
+                <tbody id="ch-rows" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+              </table>
+            </div>
+            <div id="ch-pager" class="mt-4 flex items-center justify-center gap-1 flex-wrap" aria-label="Paginação"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script>
+    (function ensureHeader(){
+      if (window.AppHeader && AppHeader.loadHeader) { AppHeader.loadHeader('In&iacute;cio'); AppHeader.loadFooter(); }
+      else document.addEventListener('appheader:ready', () => { AppHeader.loadHeader('In&iacute;cio'); AppHeader.loadFooter(); }, { once: true });
+    })();
+  </script>
+</body>
+</html>

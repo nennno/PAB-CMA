@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login</title>
+  <script src="/vendor/tailwindcss.min.js"></script>
+  <script>tailwind.config={ darkMode:'class' };</script>
+  <script defer src="/js/header.js"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+  <div id="app-header"></div>
+  <div id="toasts" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+  <main class="min-h-screen flex items-center justify-center p-6">
+    <div class="w-full max-w-sm mx-auto">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/60 shadow-sm p-6">
+        <h1 class="text-lg font-semibold mb-4">Acesso de Admin</h1>
+        <form id="frm" class="space-y-3">
+          <label class="block text-sm">Senha
+            <input id="pwd" type="password" class="mt-1 w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[#243782]" />
+          </label>
+          <button class="w-full px-4 py-2 rounded-lg bg-[#243782] hover:bg-[#243782]/90 text-white">Entrar</button>
+        </form>
+        <p id="msg" class="text-sm text-[#e42313] mt-3 hidden">Credenciais inválidas.</p>
+      </div>
+    </div>
+  </main>
+  <script>
+    (function ensureHeader(){
+      if (window.AppHeader && AppHeader.loadHeader) { AppHeader.loadHeader('Login'); }
+      else document.addEventListener('appheader:ready', () => AppHeader.loadHeader('Login'), { once: true });
+    })();
+
+    function showToast(kind, text){
+      const c = document.getElementById('toasts'); if(!c) return;
+      const base = 'rounded-lg shadow-lg px-4 py-3 text-sm text-white transform transition-all duration-300 opacity-0 -translate-y-2';
+      const color = kind==='success'?'bg-[#006e6a]':kind==='warn'?'bg-[#ef7d00]':'bg-[#e42313]';
+      const el = document.createElement('div'); el.className = `${base} ${color}`; el.textContent=text; c.appendChild(el);
+      requestAnimationFrame(()=>{el.classList.remove('opacity-0','-translate-y-2');el.classList.add('opacity-100','translate-y-0');});
+      setTimeout(()=>{el.classList.remove('opacity-100','translate-y-0');el.classList.add('opacity-0','-translate-y-2'); setTimeout(()=>el.remove(),300);},3000);
+    }
+
+    const frm=document.getElementById('frm');
+    const msg=document.getElementById('msg');
+    frm.addEventListener('submit', async (e)=>{
+      e.preventDefault(); msg.classList.add('hidden');
+      const password = document.getElementById('pwd').value;
+      const res = await fetch('/api/auth/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ password }), credentials:'include' });
+      if(res.ok){
+        // ensure cookie is committed by probing a protected API
+        try { await fetch('/api/settings/watch-folder', { credentials: 'include' }); } catch {}
+        const url = new URL(window.location.href);
+        const ret = url.searchParams.get('returnUrl') || '/settings';
+        showToast('success','Login realizado.');
+        window.location.assign(ret);
+      } else {
+        msg.classList.remove('hidden');
+        showToast('error','Credenciais inválidas.');
+      }
+    });
+  </script>
+</body>
+</html>

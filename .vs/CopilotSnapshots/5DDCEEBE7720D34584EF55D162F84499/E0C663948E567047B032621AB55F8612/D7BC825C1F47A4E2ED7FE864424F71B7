@@ -1,0 +1,174 @@
+﻿// styles-independent helpers
+function showToast(kind, text){
+  const c = document.getElementById('toasts');
+  if(!c) return;
+  const base = 'rounded-lg shadow-lg px-4 py-3 text-sm text-white transform transition-all duration-300 opacity-0 -translate-y-2';
+  const color = kind==='success'?'bg-emerald-600':kind==='warn'?'bg-amber-500':'bg-red-600';
+  const el = document.createElement('div');
+  el.className = `${base} ${color}`; el.textContent=text; c.appendChild(el);
+  requestAnimationFrame(()=>{el.classList.remove('opacity-0','-translate-y-2');el.classList.add('opacity-100','translate-y-0');});
+  setTimeout(()=>{el.classList.remove('opacity-100','translate-y-0');el.classList.add('opacity-0','-translate-y-2');setTimeout(()=>el.remove(),300);},3000);
+}
+
+function statusBadge(status){
+  const base='inline-flex items-center rounded-full border px-2 py-0.5 text-xs';
+  const s=(status||'').toLowerCase();
+  const sn = s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(s.includes('pendente')) return `<span class="${base} border-amber-300 text-amber-700 bg-amber-50 dark:border-amber-700/60 dark:text-amber-300 dark:bg-amber-500/10">${status}</span>`;
+  if(s.includes('enviado')) return `<span class="${base} border-emerald-300 text-emerald-700 bg-emerald-50 dark:border-emerald-700/60 dark:text-emerald-300 dark:bg-emerald-500/10">${status}</span>`;
+  if(s.includes('recebido')) return `<span class="${base} border-blue-300 text-blue-700 bg-blue-50 dark:border-blue-700/60 dark:text-blue-300 dark:bg-blue-500/10">${status}</span>`;
+  if(sn.includes('nao impressa')) return `<span class="${base} border-rose-300 text-rose-700 bg-rose-50 dark:border-rose-700/60 dark:text-rose-300 dark:bg-rose-500/10">${status}</span>`;
+  return `<span class="${base} border-slate-300 text-slate-600 bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:bg-slate-800/40">${status||''}</span>`;
+}
+
+function formatDate(x){ if(!x) return ''; const d=new Date(x); if(isNaN(d)) return x; return d.toLocaleString(); }
+
+function setBtnLoading(btn, loading){
+  if (loading){
+    if (!btn.dataset.original){ btn.dataset.original = btn.innerHTML; }
+    btn.innerHTML = `<span class="inline-flex items-center gap-2"><svg class="animate-spin h-4 w-4 text-white" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg><span class="sr-only">Processando...</span></span>`;
+    btn.classList.add('cursor-wait');
+  } else {
+    if (btn.dataset.original){ btn.innerHTML = btn.dataset.original; }
+    btn.classList.remove('cursor-wait');
+  }
+}
+
+// Tabs
+function initTabs(){
+  const btnScan = document.getElementById('tab-btn-scan');
+  const btnCham = document.getElementById('tab-btn-chamadas');
+  const pScan = document.getElementById('tab-scan');
+  const pCham = document.getElementById('tab-chamadas');
+  function activate(which){
+    const scan = which === 'scan';
+    btnScan.classList.toggle('tab-active', scan);
+    btnCham.classList.toggle('tab-active', !scan);
+    pScan.classList.toggle('hidden', !scan);
+    pScan.classList.toggle('block', scan);
+    pCham.classList.toggle('hidden', scan);
+    pCham.classList.toggle('block', !scan);
+  }
+  btnScan.addEventListener('click', ()=>activate('scan'));
+  btnCham.addEventListener('click', ()=>activate('chamadas'));
+  activate('scan');
+}
+
+// Scan module
+function initScan(){
+  const input = document.getElementById('scan-td');
+  const btn = document.getElementById('scan-send');
+  const clearBtn = document.getElementById('scan-clear');
+  const msg = document.getElementById('scan-msg');
+
+  async function send(){
+    const td = (input.value || '').trim();
+    if (!td){ showToast('error','Informe o TD.'); input.focus(); return; }
+    btn.disabled = true; btn.classList.add('opacity-60');
+    try {
+      const res = await fetch('/api/labels/send', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ td }) });
+      if (!res.ok) throw new Error('Falha ao enviar');
+      const data = await res.json();
+      if (data.total === 0) {
+        showToast('error', 'TD n\u00E3o encontrado.');
+      } else if (data.already > 0 && data.updated === 0) {
+        showToast('warn', 'Este TD j\u00E1 est\u00E1 com status Enviado.');
+      } else if (data.updated > 0) {
+        showToast('success', 'TD atualizado para Enviado.');
+      } else {
+        showToast('warn', 'Nada a atualizar para este TD.');
+      }
+    } catch (e) {
+      showToast('error', e.message || 'Erro ao enviar');
+    } finally {
+      btn.disabled = false; btn.classList.remove('opacity-60');
+      input.value = ''; input.focus();
+    }
+  }
+
+  btn.addEventListener('click', send);
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); send(); } });
+  clearBtn.addEventListener('click', () => { input.value=''; input.focus(); });
+}
+
+// Chamadas module
+function initChamadas(){
+  const rows = document.getElementById('ch-rows');
+  const search = document.getElementById('ch-search');
+  const targets = document.getElementById('ch-targets');
+  let lastData = [];
+
+  function render(data){
+    const q=(search.value||'').toLowerCase();
+    const sel=targets.value||'';
+    rows.innerHTML='';
+    data
+      .filter(r => (!sel || r.TARGET === sel))
+      .filter(r => JSON.stringify(r).toLowerCase().includes(q))
+      .forEach(r => {
+        const tr=document.createElement('tr');
+        tr.className='hover:bg-slate-50/60 dark:hover:bg-slate-800/60';
+        tr.innerHTML = `
+          <td class="px-3 py-2">${formatDate(r.DT_RICHIESTA)}</td>
+          <td class="px-3 py-2">${r.TARGET ?? ''}</td>
+          <td class="px-3 py-2">${r.CompanyName ?? ''}</td>
+          <td class="px-3 py-2">${r.ID_MSG ?? ''}</td>
+          <td class="px-3 py-2">${r.TD ?? ''}</td>
+          <td class="px-3 py-2">${r.DISEGNO ?? ''}</td>
+          <td class="px-3 py-2">${r.PDU ?? ''}</td>
+          <td class="px-3 py-2">${r.MDR ?? ''}</td>
+          <td class="px-3 py-2">${r.QTA ?? ''}</td>
+          <td class="px-3 py-2 text-center align-middle">${statusBadge(r.STATUS)}</td>
+          <td class="px-3 py-2 text-center"><button class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white inline-flex items-center justify-center mx-auto" data-idmsg="${r.ID_MSG}" data-td="${r.TD}">Reimprimir</button></td>`;
+        rows.appendChild(tr);
+      });
+  }
+
+  function populateTargets(data){
+    const set = new Set();
+    data.forEach(r => { if (r.TARGET) set.add(r.TARGET); });
+    const current = targets.value;
+    targets.innerHTML = '<option value="">Todos os TARGETs</option>' + Array.from(set).sort().map(t => `<option value="${t}">${t}</option>`).join('');
+    if ([...set].includes(current)) targets.value = current; else targets.value = '';
+  }
+
+  async function load(){
+    const res = await fetch('/api/labels');
+    const data = await res.json();
+    lastData = data;
+    populateTargets(data);
+    render(data);
+  }
+
+  // listeners
+  search.addEventListener('input', () => render(lastData));
+  targets.addEventListener('change', () => render(lastData));
+  rows.addEventListener('click', async (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const id = btn.getAttribute('data-idmsg');
+    const td = btn.getAttribute('data-td');
+    const c = 1;
+    btn.disabled = true;
+    btn.classList.add('opacity-60');
+    setBtnLoading(btn, true);
+    try {
+      const res = await fetch('/api/labels/reprint', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id_msg: id, td: td, copies: c }) });
+      if (!res.ok) {
+        if (res.status === 503) showToast('error', 'Impressora indispon\u00edvel. Tente novamente mais tarde.');
+        else showToast('error', 'Falha na reimpress\u00e3o');
+      } else {
+        showToast('success', 'Reimpress\u00e3o enviada para a impressora.');
+      }
+    } finally { btn.disabled = false; btn.classList.remove('opacity-60'); setBtnLoading(btn, false); }
+  });
+
+  load();
+}
+
+// Bootstrap
+window.addEventListener('DOMContentLoaded', () => {
+  initTabs();
+  initScan();
+  initChamadas();
+});

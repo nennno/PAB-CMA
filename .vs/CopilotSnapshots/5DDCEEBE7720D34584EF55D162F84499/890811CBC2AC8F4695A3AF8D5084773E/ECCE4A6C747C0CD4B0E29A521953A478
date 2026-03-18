@@ -1,0 +1,15 @@
+﻿<header class="fixed inset-x-0 top-0 z-40 bg-white/80 dark:bg-slate-900/70 backdrop-blur border-b border-slate-200/70 dark:border-slate-700/50">
+  <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <a href="/" class="inline-flex h-9 w-9 items-center justify-center rounded-md bg-emerald-500 text-white font-bold" title="Início">ET</a>
+      <span id="header-title" class="font-semibold tracking-tight">&nbsp;</span>
+    </div>
+    <div class="flex items-center gap-3 text-sm">
+      <a href="/scan" class="px-3 py-2 rounded-lg bg-emerald-500 text-white hover:bg-emerald-600">Enviar Chamada</a>
+      <a href="/chamadas" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800">Chamadas</a>
+      <a href="/settings" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800">Configurações</a>
+      <button id="theme-toggle" class="p-2 rounded-lg border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-800" title="Alternar tema">🌙</button>
+    </div>
+  </nav>
+</header>
+<div class="h-16"></div>

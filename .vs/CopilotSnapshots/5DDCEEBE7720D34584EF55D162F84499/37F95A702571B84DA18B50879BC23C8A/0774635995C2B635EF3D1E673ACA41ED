@@ -1,0 +1,31 @@
+﻿{
+  "Ingestion": {
+    "WatchFolder": "C:/DEV/PAB CMA/Ingestion/WatchFolder",
+    "ScanIntervalSeconds": 5
+  },
+  "ConnectionStrings": {
+    "Default": "Server=localhost;Database=PAB_CMA;User ID=sa;Password=Cma@2020;Trusted_Connection=True;TrustServerCertificate=True;"
+  },
+  "Printing": {
+    "Enabled": true,
+    "PrinterIp": "192.168.0.50",
+    "Port": 9100,
+    "Copies": 1,
+    "TemplatePath": "Printing/template.zpl"
+  },
+  "Serilog": {
+    "Using": ["Serilog.Sinks.Console", "Serilog.Sinks.File"],
+    "MinimumLevel": {
+      "Default": "Information",
+      "Override": {
+        "Microsoft": "Warning",
+        "System": "Warning"
+      }
+    },
+    "WriteTo": [
+      { "Name": "Console" },
+      { "Name": "File", "Args": { "path": "logs/pab-cma-.log", "rollingInterval": "Day", "shared": true } }
+    ],
+    "Enrich": ["FromLogContext", "WithMachineName", "WithThreadId"]
+  }
+}

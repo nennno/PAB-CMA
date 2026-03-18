@@ -1,0 +1,55 @@
+﻿using Microsoft.Extensions.Hosting;
+using Serilog;
+
+namespace PAB.CMA
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            var builder = Host.CreateApplicationBuilder(args);
+
+            // Configuration
+            builder.Configuration.AddJsonFile("appsettings.json", optional: true, reloadOnChange: true);
+
+            // Configure Serilog as logging provider (no bootstrap logger needed)
+            Log.Logger = new LoggerConfiguration()
+                .ReadFrom.Configuration(builder.Configuration)
+                .CreateLogger();
+            builder.Logging.ClearProviders();
+            builder.Logging.AddSerilog(Log.Logger, dispose: true);
+
+            // Options
+            builder.Services.Configure<IngestionOptions>(builder.Configuration.GetSection("Ingestion"));
+            builder.Services.Configure<DatabaseOptions>(opt =>
+            {
+                opt.ConnectionString = builder.Configuration.GetConnectionString("Default");
+            });
+
+            // Services
+            builder.Services.AddHostedService<Worker>();
+            builder.Services.AddSingleton<FileIngestionService>();
+            builder.Services.AddSingleton<ClickXmlParser>();
+            builder.Services.AddSingleton<ClickRepository>();
+            builder.Services.AddSingleton<FileMover>();
+
+            var connStr = builder.Configuration.GetConnectionString("Default");
+            builder.Services.AddSingleton<IConnectionFactory>(_ => new SqlConnectionFactory(connStr!));
+            builder.Services.AddSingleton<IClickDbExecutor, DapperClickDbExecutor>();
+
+            var host = builder.Build();
+            try
+            {
+                host.Run();
+            }
+            catch (Exception ex)
+            {
+                Log.Fatal(ex, "Host terminated unexpectedly");
+            }
+            finally
+            {
+                Log.CloseAndFlush();
+            }
+        }
+    }
+}

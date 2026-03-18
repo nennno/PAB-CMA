@@ -1,0 +1,146 @@
+﻿using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
+using Dapper;
+
+namespace PAB.CMA;
+
+public class Worker : BackgroundService
+{
+    private readonly ILogger<Worker> _logger;
+    private readonly FileIngestionService _ingestionService;
+    private readonly IOptions<IngestionOptions> _options;
+    private readonly IConnectionFactory _cf;
+    private DateTime _lastCleanup = DateTime.MinValue;
+
+    public Worker(ILogger<Worker> logger, FileIngestionService ingestionService, IOptions<IngestionOptions> options, IConnectionFactory cf)
+    {
+        _logger = logger;
+        _ingestionService = ingestionService;
+        _options = options;
+        _cf = cf;
+    }
+
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        var interval = TimeSpan.FromSeconds(Math.Max(1, _options.Value.ScanIntervalSeconds));
+        _logger.LogInformation("Worker started. Scanning every {Interval}s in {Folder}", interval.TotalSeconds, _options.Value.WatchFolder);
+
+        while (!stoppingToken.IsCancellationRequested)
+        {
+            try
+            {
+                await _ingestionService.ProcessOnceAsync(stoppingToken);
+                await TryCleanupAsync(stoppingToken);
+            }
+            catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+            {
+                // graceful shutdown
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Unexpected error during ingestion loop");
+            }
+
+            try
+            {
+                await Task.Delay(interval, stoppingToken);
+            }
+            catch (OperationCanceledException)
+            {
+                // stopping
+            }
+        }
+
+        _logger.LogInformation("Worker stopping");
+    }
+
+    private async Task TryCleanupAsync(CancellationToken ct)
+    {
+        // Run once per day
+        if (_lastCleanup.Date == DateTime.UtcNow.Date) return;
+        _lastCleanup = DateTime.UtcNow;
+
+        try
+        {
+            using var conn = _cf.Create();
+            var pVal = await conn.ExecuteScalarAsync<string?>("SELECT [Value] FROM dbo.AppSettings WHERE [Key] = 'RetentionProcessedDays'");
+            var lVal = await conn.ExecuteScalarAsync<string?>("SELECT [Value] FROM dbo.AppSettings WHERE [Key] = 'RetentionLogDays'");
+            int.TryParse(pVal, out var pDays);
+            int.TryParse(lVal, out var lDays);
+            if (pDays > 0)
+            {
+                CleanupProcessedAndError(_options.Value.WatchFolder, pDays);
+            }
+            if (lDays > 0)
+            {
+                CleanupLogs(Path.Combine(AppContext.BaseDirectory, "logs"), lDays);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Cleanup routine failed");
+        }
+    }
+
+    private void CleanupProcessedAndError(string watchFolder, int days)
+    {
+        try
+        {
+            var cutoff = DateTime.UtcNow.AddDays(-days);
+            foreach (var sub in new[] { "processed", "error" })
+            {
+                var dir = Path.Combine(watchFolder, sub);
+                if (!Directory.Exists(dir)) continue;
+                foreach (var file in Directory.EnumerateFiles(dir, "*", SearchOption.TopDirectoryOnly))
+                {
+                    try
+                    {
+                        var info = new FileInfo(file);
+                        var t = info.LastWriteTimeUtc;
+                        if (t < cutoff)
+                        {
+                            File.Delete(file);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogDebug(ex, "Failed to delete file {File}", file);
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogDebug(ex, "CleanupProcessedAndError failed");
+        }
+    }
+
+    private void CleanupLogs(string logsDir, int days)
+    {
+        try
+        {
+            if (!Directory.Exists(logsDir)) return;
+            var cutoff = DateTime.UtcNow.AddDays(-days);
+            foreach (var file in Directory.EnumerateFiles(logsDir, "*", SearchOption.TopDirectoryOnly))
+            {
+                try
+                {
+                    var info = new FileInfo(file);
+                    var t = info.LastWriteTimeUtc;
+                    if (t < cutoff)
+                    {
+                        File.Delete(file);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    _logger.LogDebug(ex, "Failed to delete log file {File}", file);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogDebug(ex, "CleanupLogs failed");
+        }
+    }
+}

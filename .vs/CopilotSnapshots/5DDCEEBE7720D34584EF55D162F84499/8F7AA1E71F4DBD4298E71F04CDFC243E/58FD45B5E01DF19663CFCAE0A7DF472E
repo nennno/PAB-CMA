@@ -1,0 +1,10 @@
+﻿namespace PAB.CMA;
+
+public class PrinterConfig
+{
+    public string TARGET { get; set; } = null!; // company identifier
+    public string PrinterIp { get; set; } = null!;
+    public int Port { get; set; } = 9100;
+    public int Copies { get; set; } = 1;
+    public bool Enabled { get; set; } = true;
+}

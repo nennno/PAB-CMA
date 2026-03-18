@@ -1,0 +1,152 @@
+﻿using System.Text.RegularExpressions;
+using Microsoft.Extensions.Options;
+
+namespace PAB.CMA;
+
+public class FileIngestionService
+{
+    private readonly ILogger<FileIngestionService> _logger;
+    private readonly ClickXmlParser _parser;
+    private readonly ClickRepository _repository;
+    private readonly FileMover _fileMover;
+    private readonly ILabelPrinter _printer;
+    private readonly IConnectionFactory _cf;
+    private readonly string _defaultWatchFolder;
+    // Accept 14-20 digits for pedido files (some systems use 14-digit yyyymmddHHMMss)
+    private readonly Regex _fileRegex = new Regex("^Chamada_Click_(\\d{14,20})\\.xml$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    // Accept retorno with or without brackets around timestamp
+    private readonly Regex _retornoRegex = new Regex("^Retorno_Chamada_Click_(?:\\[(\\d+)\\]|(\\d+))\\.xml$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
+    public FileIngestionService(ILogger<FileIngestionService> logger, ClickXmlParser parser, ClickRepository repository, FileMover fileMover, IOptions<IngestionOptions> options, ILabelPrinter printer, IConnectionFactory cf)
+    {
+        _logger = logger;
+        _parser = parser;
+        _repository = repository;
+        _fileMover = fileMover;
+        _printer = printer;
+        _cf = cf;
+        _defaultWatchFolder = options.Value.WatchFolder;
+    }
+
+    public async Task ProcessOnceAsync(CancellationToken ct)
+    {
+        var watchFolder = await GetWatchFolderAsync(ct) ?? _defaultWatchFolder;
+        Directory.CreateDirectory(watchFolder);
+        var files = Directory.GetFiles(watchFolder, "*.xml");
+        foreach (var file in files)
+        {
+            var name = Path.GetFileName(file);
+
+            if (_fileRegex.IsMatch(name))
+            {
+                await ProcessPedidoAsync(file, name, ct);
+            }
+            else if (_retornoRegex.IsMatch(name))
+            {
+                await ProcessRetornoAsync(file, name, ct);
+            }
+            else
+            {
+                var ex = new InvalidOperationException($"File name does not match expected patterns: {name}");
+                _logger.LogWarning(ex, "Skipping and moving file to error: {File}", name);
+                try
+                {
+                    await _fileMover.MoveToErrorAsync(file, ex, ct);
+                }
+                catch (Exception moveEx)
+                {
+                    _logger.LogError(moveEx, "Failed to move invalid file to error folder: {File}", name);
+                }
+                continue;
+            }
+        }
+    }
+
+    private async Task<string?> GetWatchFolderAsync(CancellationToken ct)
+    {
+        try
+        {
+            using var conn = _cf.Create();
+            var val = await conn.ExecuteScalarAsync<string?>("SELECT [Value] FROM dbo.AppSettings WHERE [Key] = 'WatchFolder'");
+            return string.IsNullOrWhiteSpace(val) ? null : val;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Failed to read WatchFolder from DB. Using default.");
+            return null;
+        }
+    }
+
+    private async Task ProcessPedidoAsync(string file, string name, CancellationToken ct)
+    {
+        _logger.LogInformation("Processing pedido file {File}", name);
+        try
+        {
+            var xml = await File.ReadAllTextAsync(file, ct);
+            var (header, materials) = _parser.Parse(xml);
+
+            // Set initial status for each TD on arrival
+            foreach (var m in materials)
+            {
+                m.STATUS ??= ClickStatuses.PendenteEnvio;
+            }
+
+            await _repository.UpsertAsync(header, materials, ct);
+
+            // Print a label for each material (TD)
+            foreach (var m in materials)
+            {
+                try
+                {
+                    await _printer.PrintMaterialLabelAsync(header, m, ct);
+                }
+                catch (Exception pex)
+                {
+                    _logger.LogError(pex, "Printing failed for TD {TD}", m.TD);
+                }
+            }
+
+            await _fileMover.MoveToProcessedAsync(file, ct);
+            _logger.LogInformation("Processed file {File} successfully with {Count} materials", name, materials.Count);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed processing file {File}", name);
+            await _fileMover.MoveToErrorAsync(file, ex, ct);
+        }
+    }
+
+    private async Task ProcessRetornoAsync(string file, string name, CancellationToken ct)
+    {
+        _logger.LogInformation("Processing retorno file {File}", name);
+        try
+        {
+            var xml = await File.ReadAllTextAsync(file, ct);
+            var (header, materials) = _parser.Parse(xml);
+
+            // Update status to Recebido JEEP and keep received info from XML
+            foreach (var m in materials)
+            {
+                m.STATUS = ClickStatuses.RecebidoJeep;
+            }
+
+            await _repository.UpsertAsync(header, materials, ct);
+
+            await _fileMover.MoveToProcessedAsync(file, ct);
+            _logger.LogInformation("Processed retorno file {File} successfully updating {Count} materials", name, materials.Count);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed processing retorno file {File}", name);
+            await _fileMover.MoveToErrorAsync(file, ex, ct);
+        }
+    }
+}

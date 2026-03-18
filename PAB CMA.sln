@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PAB CMA", "PAB CMA.csproj", "{750498B9-0A91-48D0-932B-8AC9433118B0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{750498B9-0A91-48D0-932B-8AC9433118B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{750498B9-0A91-48D0-932B-8AC9433118B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{750498B9-0A91-48D0-932B-8AC9433118B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{750498B9-0A91-48D0-932B-8AC9433118B0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D5162E35-06EC-48E8-98A7-7F5E6A62CF46}
+	EndGlobalSection
+EndGlobal

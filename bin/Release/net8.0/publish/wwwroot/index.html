@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-br" class="h-full">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>In&iacute;cio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={ darkMode:'class' };</script>
+  <script defer src="/js/header.js"></script>
+</head>
+<body class="h-full bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+  <div id="app-header"></div>
+  <main class="min-h-screen flex items-center justify-center p-6">
+    <div class="w-full max-w-3xl mx-auto text-center">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <a href="/scan" class="block rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-lg sm:text-xl font-semibold px-6 py-10 shadow-lg transition">Enviar Chamada</a>
+        <a href="/chamadas" class="block rounded-2xl bg-blue-500 hover:bg-blue-600 text-white text-lg sm:text-xl font-semibold px-6 py-10 shadow-lg transition">Chamadas</a>
+        <a href="/settings" class="block rounded-2xl bg-slate-800 hover:bg-slate-700 text-white text-lg sm:text-xl font-semibold px-6 py-10 shadow-lg transition">Configura&ccedil;&otilde;es</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    (function ensureHeader(){
+      if (window.AppHeader && AppHeader.loadHeader) { AppHeader.loadHeader('In&iacute;cio'); }
+      else document.addEventListener('appheader:ready', () => AppHeader.loadHeader('In&iacute;cio'), { once: true });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+﻿using System.Net.Sockets;
+using System.Text;
+using Microsoft.Extensions.Options;
+
+namespace PAB.CMA;
+
+public interface ILabelPrinter
+{
+    Task PrintMaterialLabelAsync(ClickHeader header, ClickMaterial material, CancellationToken ct);
+}
+
+public class ZebraZplLabelPrinter : ILabelPrinter
+{
+    private readonly ILogger<ZebraZplLabelPrinter> _logger;
+    private readonly PrintingOptions _options;
+
+    public ZebraZplLabelPrinter(ILogger<ZebraZplLabelPrinter> logger, IOptions<PrintingOptions> options)
+    {
+        _logger = logger;
+        _options = options.Value;
+    }
+
+    public async Task PrintMaterialLabelAsync(ClickHeader header, ClickMaterial material, CancellationToken ct)
+    {
+        if (!_options.Enabled)
+        {
+            _logger.LogInformation("Printing disabled. Skipping ZPL send for TD {TD}", material.TD);
+            return;
+        }
+        if (string.IsNullOrWhiteSpace(_options.PrinterIp))
+        {
+            _logger.LogWarning("Printer IP not configured. Skipping printing for TD {TD}", material.TD);
+            return;
+        }
+
+        var zpl = BuildZpl(header, material, _options.Copies);
+        await SendRawAsync(_options.PrinterIp!, _options.Port, zpl, ct);
+        _logger.LogInformation("Sent ZPL to printer for TD {TD}", material.TD);
+    }
+
+    private static string BuildZpl(ClickHeader header, ClickMaterial m, int copies)
+    {
+        // Format date and time from DT_RICHIESTA
+        var date = header.DT_RICHIESTA?.ToString("yy/MM/dd") ?? string.Empty;
+        var time = header.DT_RICHIESTA?.ToString("HH:mm") ?? string.Empty;
+
+        // Simple ZPL layout with fields and two barcodes (Code128 by default ^BC)
+        // Coordinates are illustrative; adjust to match your label size/printer DPI.
+        var sb = new StringBuilder();
+        sb.AppendLine("^XA");
+        sb.AppendLine($"^PR5");
+        sb.AppendLine($"^PQ{copies}");
+
+        // DISEGNO (as text)
+        sb.AppendLine("^CF0,40");
+        sb.AppendLine("^FO50,40^FDPN:^FS");
+        sb.AppendLine($"^FO200,40^FD{EscapeZpl(m.DISEGNO)}^FS");
+        // DISEGNO barcode
+        if (!string.IsNullOrWhiteSpace(m.DISEGNO))
+        {
+            sb.AppendLine("^BY2,2,60");
+            sb.AppendLine($"^FO200,80^BCN,60,Y,N,N^FD{EscapeZpl(m.DISEGNO)}^FS");
+        }
+
+        // TARGET (Fornecedor / Cod. Forn.) simplified display
+        sb.AppendLine("^CF0,28");
+        sb.AppendLine("^FO50,160^FDFabricante:^FS");
+        sb.AppendLine($"^FO200,160^FD{EscapeZpl(header.TARGET)}^FS");
+
+        // PDU, MDR, QTA row
+        sb.AppendLine($"^FO50,200^FDPDU:^FS^FO200,200^FD{EscapeZpl(m.PDU)}^FS");
+        sb.AppendLine($"^FO600,200^FDMDR:^FS^FO740,200^FD{EscapeZpl(m.MDR)}^FS");
+        sb.AppendLine($"^FO950,200^FDQTD:^FS^FO1050,200^FD{(m.QTA?.ToString("N0") ?? "")}^FS");
+
+        // Date and time
+        sb.AppendLine($"^FO50,240^FDData:^FS^FO200,240^FD{date}^FS");
+        sb.AppendLine($"^FO600,240^FDHora:^FS^FO740,240^FD{time}^FS");
+
+        // TD
+        sb.AppendLine($"^FO50,280^FDTD:^FS^FO200,280^FD{EscapeZpl(m.TD)}^FS");
+        // TD barcode
+        if (!string.IsNullOrWhiteSpace(m.TD))
+        {
+            sb.AppendLine("^BY2,2,80");
+            sb.AppendLine($"^FO200,320^BCN,80,Y,N,N^FD{EscapeZpl(m.TD)}^FS");
+        }
+
+        sb.AppendLine("^XZ");
+        return sb.ToString();
+    }
+
+    private static string EscapeZpl(string? input)
+        => (input ?? string.Empty).Replace("^", string.Empty).Replace("~", string.Empty);
+
+    private static async Task SendRawAsync(string host, int port, string zpl, CancellationToken ct)
+    {
+        using var client = new TcpClient();
+        await client.ConnectAsync(host, port, ct);
+        await using var stream = client.GetStream();
+        var bytes = Encoding.ASCII.GetBytes(zpl);
+        await stream.WriteAsync(bytes, 0, bytes.Length, ct);
+        await stream.FlushAsync(ct);
+    }
+}

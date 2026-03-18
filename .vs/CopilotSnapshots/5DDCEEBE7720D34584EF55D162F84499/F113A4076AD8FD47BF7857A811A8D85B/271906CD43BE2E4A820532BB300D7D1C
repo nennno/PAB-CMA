@@ -1,0 +1,226 @@
+﻿<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Etiquetas Impressas</title>
+  <style>
+    :root { --bg:#0f172a; --fg:#e2e8f0; --muted:#94a3b8; --accent:#22c55e; --card:#111827; --line:#1f2937; }
+    html, body { height: 100%; }
+    body { margin:0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', Arial, 'Apple Color Emoji', 'Segoe UI Emoji'; background: var(--bg); color: var(--fg); }
+    header { max-width:1100px; margin:24px auto 0; padding:0 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    h1 { font-weight:650; letter-spacing:.2px; margin:0; }
+    .container { max-width:1100px; margin:12px auto; padding:0 16px; }
+    .card { background: var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow:0 10px 30px rgba(0,0,0,.35); }
+    table { width:100%; border-collapse: collapse; }
+    th, td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; font-size:14px; }
+    th { color:var(--muted); font-weight:500; }
+    .btn { background:#1f2937; color:var(--fg); border:1px solid #374151; border-radius:10px; padding:10px 14px; cursor:pointer; transition: background .15s ease; }
+    .btn:hover { background:#111827; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:12px; border:1px solid #374151; color: var(--muted); }
+    .toolbar { display:flex; gap:8px; align-items:center; margin-bottom:10px; flex-wrap:wrap; }
+    input, select { background:#0b1220; color:var(--fg); border:1px solid #263244; border-radius:10px; padding:10px 12px; font-size:14px; }
+    select option { background: var(--card); color: var(--fg); }
+
+    /* Dialog (modal) styling to match page */
+    dialog { width:min(760px, 96vw); max-height:85vh; overflow:auto; border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:16px; padding:18px; box-shadow:0 25px 60px rgba(0,0,0,.6); }
+    dialog::backdrop { background:rgba(0,0,0,.55); backdrop-filter:saturate(1.1) blur(3px); }
+    dialog h3 { margin:0 0 12px 0; font-weight:600; }
+    .grid { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+    .grid label { display:flex; flex-direction:column; gap:6px; font-size:13px; color:var(--muted); }
+    .grid input, .grid select { width:100%; }
+    .dialog-actions { display:flex; gap:8px; margin-top:12px; }
+    .subcard { margin-top:10px; border-top:1px solid var(--line); padding-top:10px; }
+
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      header { flex-direction:column; align-items:flex-start; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Etiquetas Impressas</h1>
+  <button id="config" class="btn">Configurar Impressoras</button>
+</header>
+<div class="container">
+  <div class="card">
+    <div class="toolbar">
+      <input id="search" placeholder="Filtrar por TD, DISEGNO, PDU, MDR..." />
+      <select id="copies">
+        <option value="1">1 cópia</option>
+        <option value="2">2 cópias</option>
+        <option value="3">3 cópias</option>
+      </select>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>DT_RICHIESTA</th>
+          <th>TARGET</th>
+          <th>Empresa</th>
+          <th>ID_MSG</th>
+          <th>TD</th>
+          <th>DISEGNO</th>
+          <th>PDU</th>
+          <th>MDR</th>
+          <th>QTD</th>
+          <th>STATUS</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</div>
+
+<dialog id="dlg">
+  <h3>Impressoras por TARGET</h3>
+  <form id="frm">
+    <div class="grid">
+      <label>TARGET
+        <input name="TARGET" required placeholder="ex.: JEEP-A" />
+      </label>
+      <label>Empresa (nome na etiqueta)
+        <input name="CompanyName" placeholder="CMA Metal Stamping" />
+      </label>
+      <label>Printer IP
+        <input name="PrinterIp" required placeholder="192.168.0.50" />
+      </label>
+      <label>Porta
+        <input name="Port" type="number" value="9100" />
+      </label>
+      <label>Cópias
+        <input name="Copies" type="number" value="1" min="1" />
+      </label>
+      <label>Ativo
+        <select name="Enabled">
+          <option value="true">Sim</option>
+          <option value="false">Não</option>
+        </select>
+      </label>
+    </div>
+    <div class="dialog-actions">
+      <button type="submit" class="btn">Salvar</button>
+      <button type="button" id="close" class="btn">Fechar</button>
+    </div>
+  </form>
+  <div class="subcard">
+    <table>
+      <thead><tr><th>TARGET</th><th>Empresa</th><th>IP</th><th>Porta</th><th>Cópias</th><th>Ativo</th><th></th></tr></thead>
+      <tbody id="cfgRows"></tbody>
+    </table>
+  </div>
+</dialog>
+
+<script>
+  const rows = document.getElementById('rows');
+  const search = document.getElementById('search');
+  const copies = document.getElementById('copies');
+  const dlg = document.getElementById('dlg');
+  const frm = document.getElementById('frm');
+  const cfgRows = document.getElementById('cfgRows');
+
+  async function load() {
+    const res = await fetch('/api/labels');
+    const data = await res.json();
+    render(data);
+  }
+
+  function render(data) {
+    const q = (search.value || '').toLowerCase();
+    rows.innerHTML = '';
+    data
+      .filter(r => JSON.stringify(r).toLowerCase().includes(q))
+      .forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${formatDate(r.DT_RICHIESTA)}</td>
+          <td>${r.TARGET ?? ''}</td>
+          <td>${r.CompanyName ?? ''}</td>
+          <td>${r.ID_MSG ?? ''}</td>
+          <td>${r.TD ?? ''}</td>
+          <td>${r.DISEGNO ?? ''}</td>
+          <td>${r.PDU ?? ''}</td>
+          <td>${r.MDR ?? ''}</td>
+          <td>${r.QTA ?? ''}</td>
+          <td><span class="badge">${r.STATUS ?? ''}</span></td>
+          <td class="actions"><button class="btn" data-idmsg="${r.ID_MSG}" data-td="${r.TD}">Reimprimir</button></td>
+        `;
+        rows.appendChild(tr);
+      });
+  }
+
+  function formatDate(x) {
+    if (!x) return '';
+    const d = new Date(x);
+    if (isNaN(d)) return x;
+    return d.toLocaleString();
+  }
+
+  rows.addEventListener('click', async (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const id = btn.getAttribute('data-idmsg');
+    const td = btn.getAttribute('data-td');
+    const c = parseInt(copies.value, 10) || 1;
+    btn.disabled = true;
+    try {
+      const res = await fetch('/api/labels/reprint', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id_msg: id, td: td, copies: c })
+      });
+      if (!res.ok) throw new Error('Falha na reimpressão');
+    } catch (err) { alert(err.message || 'Falha ao reimprimir'); }
+    finally { btn.disabled = false; }
+  });
+
+  document.getElementById('config').addEventListener('click', async () => {
+    await loadCfg();
+    dlg.showModal();
+  });
+  document.getElementById('close').addEventListener('click', () => dlg.close());
+
+  frm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(frm).entries());
+    data.Port = parseInt(data.Port || '9100', 10);
+    data.Copies = parseInt(data.Copies || '1', 10);
+    data.Enabled = data.Enabled === 'true';
+    await fetch('/api/printers', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data) });
+    frm.reset();
+    await loadCfg();
+  });
+
+  async function loadCfg() {
+    const res = await fetch('/api/printers');
+    const arr = await res.json();
+    cfgRows.innerHTML = '';
+    arr.forEach(r => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${r.target}</td>
+        <td>${r.companyName ?? ''}</td>
+        <td>${r.printerIp}</td>
+        <td>${r.port}</td>
+        <td>${r.copies}</td>
+        <td>${r.enabled ? 'Sim' : 'Não'}</td>
+        <td><button class="btn" data-del="${r.target}">Excluir</button></td>
+      `;
+      cfgRows.appendChild(tr);
+    });
+  }
+
+  cfgRows.addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-del]');
+    if (!btn) return;
+    const target = btn.getAttribute('data-del');
+    await fetch('/api/printers/' + encodeURIComponent(target), { method: 'DELETE' });
+    await loadCfg();
+  });
+
+  search.addEventListener('input', load);
+  load();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+﻿using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using Serilog;
+
+namespace PAB.CMA;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        var builder = WebApplication.CreateBuilder(args);
+
+        builder.Configuration.AddJsonFile("appsettings.json", optional: true, reloadOnChange: true);
+
+        Log.Logger = new LoggerConfiguration()
+            .ReadFrom.Configuration(builder.Configuration)
+            .CreateLogger();
+        builder.Logging.ClearProviders();
+        builder.Logging.AddSerilog(Log.Logger, dispose: true);
+
+        builder.Services.Configure<IngestionOptions>(builder.Configuration.GetSection("Ingestion"));
+        builder.Services.Configure<DatabaseOptions>(opt => { opt.ConnectionString = builder.Configuration.GetConnectionString("Default"); });
+        builder.Services.Configure<PrintingOptions>(builder.Configuration.GetSection("Printing"));
+
+        builder.Services.AddHostedService<Worker>();
+        builder.Services.AddSingleton<FileIngestionService>();
+        builder.Services.AddSingleton<ClickXmlParser>();
+        builder.Services.AddSingleton<ClickRepository>();
+        builder.Services.AddSingleton<FileMover>();
+        builder.Services.AddSingleton<ILabelPrinter, ZebraZplLabelPrinter>();
+
+        var connStr = builder.Configuration.GetConnectionString("Default");
+        builder.Services.AddSingleton<IConnectionFactory>(_ => new SqlConnectionFactory(connStr!));
+        builder.Services.AddSingleton<IClickDbExecutor, DapperClickDbExecutor>();
+
+        var app = builder.Build();
+
+        // Protect direct access to /config.html (must go through /settings which checks auth)
+        app.Use(async (ctx, next) =>
+        {
+            if (ctx.Request.Path.Equals("/config.html", StringComparison.OrdinalIgnoreCase))
+            {
+                if (!TokenStore.Validate(ctx))
+                {
+                    var ret = Uri.EscapeDataString("/settings");
+                    ctx.Response.Redirect($"/login?returnUrl={ret}", true);
+                    return;
+                }
+            }
+            await next();
+        });
+
+        app.MapLabelApi();
+        app.MapPrinterConfigApi();
+        app.UseDefaultFiles();
+        app.UseStaticFiles();
+
+        try { app.Run(); }
+        catch (Exception ex) { Log.Fatal(ex, "Host terminated unexpectedly"); }
+        finally { Log.CloseAndFlush(); }
+    }
+}

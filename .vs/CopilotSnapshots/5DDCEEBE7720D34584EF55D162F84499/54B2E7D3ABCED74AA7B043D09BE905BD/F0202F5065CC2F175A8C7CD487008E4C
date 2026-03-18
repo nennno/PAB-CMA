@@ -1,0 +1,45 @@
+﻿using Microsoft.Extensions.Hosting;
+using Serilog;
+
+namespace PAB.CMA
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            Log.Logger = new LoggerConfiguration()
+                .WriteTo.Console()
+                .CreateBootstrapLogger();
+
+            try
+            {
+                var builder = Host.CreateApplicationBuilder(args);
+
+                builder.Configuration.AddJsonFile("appsettings.json", optional: true, reloadOnChange: true);
+
+                Log.Logger = new LoggerConfiguration()
+                    .ReadFrom.Configuration(builder.Configuration)
+                    .CreateLogger();
+
+                builder.Services.AddHostedService<Worker>();
+
+                // Register services
+                builder.Services.AddSingleton<FileIngestionService>();
+                builder.Services.AddSingleton<ClickXmlParser>();
+                builder.Services.AddSingleton<ClickRepository>();
+                builder.Services.AddSingleton<FileMover>();
+
+                var host = builder.Build();
+                host.Run();
+            }
+            catch (Exception ex)
+            {
+                Log.Fatal(ex, "Host terminated unexpectedly");
+            }
+            finally
+            {
+                Log.CloseAndFlush();
+            }
+        }
+    }
+}

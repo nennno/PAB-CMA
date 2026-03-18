@@ -1,0 +1,63 @@
+﻿using System.Text.RegularExpressions;
+using Microsoft.Extensions.Options;
+
+namespace PAB.CMA;
+
+public class FileIngestionService
+{
+    private readonly ILogger<FileIngestionService> _logger;
+    private readonly ClickXmlParser _parser;
+    private readonly ClickRepository _repository;
+    private readonly FileMover _fileMover;
+    private readonly string _watchFolder;
+    private readonly Regex _fileRegex = new Regex("^Chamada_Click_(\\d{17})\\.xml$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
+    public FileIngestionService(ILogger<FileIngestionService> logger, ClickXmlParser parser, ClickRepository repository, FileMover fileMover, IOptions<IngestionOptions> options)
+    {
+        _logger = logger;
+        _parser = parser;
+        _repository = repository;
+        _fileMover = fileMover;
+        _watchFolder = options.Value.WatchFolder;
+    }
+
+    public async Task ProcessOnceAsync(CancellationToken ct)
+    {
+        Directory.CreateDirectory(_watchFolder);
+        var files = Directory.GetFiles(_watchFolder, "*.xml");
+        foreach (var file in files)
+        {
+            var name = Path.GetFileName(file);
+            if (!_fileRegex.IsMatch(name))
+            {
+                continue;
+            }
+
+            _logger.LogInformation("Processing file {File}", name);
+            try
+            {
+                var xml = await File.ReadAllTextAsync(file, ct);
+                var (header, materials) = _parser.Parse(xml);
+
+                // Set initial status for each TD on arrival
+                foreach (var m in materials)
+                {
+                    m.STATUS ??= ClickStatuses.PendenteEnvio;
+                }
+
+                await _repository.UpsertAsync(header, materials, ct);
+                await _fileMover.MoveToProcessedAsync(file, ct);
+                _logger.LogInformation("Processed file {File} successfully with {Count} materials", name, materials.Count);
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Failed processing file {File}", name);
+                await _fileMover.MoveToErrorAsync(file, ex, ct);
+            }
+        }
+    }
+}

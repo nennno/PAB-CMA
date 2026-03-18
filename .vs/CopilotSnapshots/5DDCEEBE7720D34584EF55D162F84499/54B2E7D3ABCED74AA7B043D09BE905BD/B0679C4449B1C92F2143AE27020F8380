@@ -1,0 +1,51 @@
+﻿using System.Text.RegularExpressions;
+using Microsoft.Extensions.Options;
+
+namespace PAB.CMA;
+
+public class Worker : BackgroundService
+{
+    private readonly ILogger<Worker> _logger;
+    private readonly FileIngestionService _ingestionService;
+    private readonly IOptions<IngestionOptions> _options;
+
+    public Worker(ILogger<Worker> logger, FileIngestionService ingestionService, IOptions<IngestionOptions> options)
+    {
+        _logger = logger;
+        _ingestionService = ingestionService;
+        _options = options;
+    }
+
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+        var interval = TimeSpan.FromSeconds(Math.Max(1, _options.Value.ScanIntervalSeconds));
+        _logger.LogInformation("Worker started. Scanning every {Interval}s in {Folder}", interval.TotalSeconds, _options.Value.WatchFolder);
+
+        while (!stoppingToken.IsCancellationRequested)
+        {
+            try
+            {
+                await _ingestionService.ProcessOnceAsync(stoppingToken);
+            }
+            catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+            {
+                // graceful shutdown
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Unexpected error during ingestion loop");
+            }
+
+            try
+            {
+                await Task.Delay(interval, stoppingToken);
+            }
+            catch (OperationCanceledException)
+            {
+                // stopping
+            }
+        }
+
+        _logger.LogInformation("Worker stopping");
+    }
+}

@@ -1,0 +1,121 @@
+﻿using System.Net.Sockets;
+using System.Text;
+using Microsoft.Extensions.Options;
+
+namespace PAB.CMA;
+
+public interface ILabelPrinter
+{
+    Task PrintMaterialLabelAsync(ClickHeader header, ClickMaterial material, CancellationToken ct);
+    Task PrintMaterialLabelAsync(ClickHeader header, ClickMaterial material, int copies, CancellationToken ct);
+}
+
+public class ZebraZplLabelPrinter : ILabelPrinter
+{
+    private readonly ILogger<ZebraZplLabelPrinter> _logger;
+    private readonly PrintingOptions _options;
+
+    public ZebraZplLabelPrinter(ILogger<ZebraZplLabelPrinter> logger, IOptions<PrintingOptions> options)
+    {
+        _logger = logger;
+        _options = options.Value;
+    }
+
+    public Task PrintMaterialLabelAsync(ClickHeader header, ClickMaterial material, CancellationToken ct)
+        => PrintMaterialLabelAsync(header, material, _options.Copies, ct);
+
+    public async Task PrintMaterialLabelAsync(ClickHeader header, ClickMaterial material, int copies, CancellationToken ct)
+    {
+        if (!_options.Enabled)
+        {
+            _logger.LogInformation("Printing disabled. Skipping ZPL send for TD {TD}", material.TD);
+            return;
+        }
+        if (string.IsNullOrWhiteSpace(_options.PrinterIp))
+        {
+            _logger.LogWarning("Printer IP not configured. Skipping printing for TD {TD}", material.TD);
+            return;
+        }
+
+        var zpl = await BuildZplAsync(header, material, copies, ct);
+        await SendRawAsync(_options.PrinterIp!, _options.Port, zpl, ct);
+        _logger.LogInformation("Sent ZPL to printer for TD {TD} (copies={Copies})", material.TD, copies);
+    }
+
+    private async Task<string> BuildZplAsync(ClickHeader header, ClickMaterial m, int copies, CancellationToken ct)
+    {
+        if (!string.IsNullOrWhiteSpace(_options.TemplatePath) && File.Exists(_options.TemplatePath))
+        {
+            // Token-based template
+            var tpl = await File.ReadAllTextAsync(_options.TemplatePath!, ct);
+            return ApplyTemplate(tpl, header, m, copies);
+        }
+        // Fallback to built-in
+        return BuildZplDefault(header, m, copies);
+    }
+
+    private static string ApplyTemplate(string tpl, ClickHeader header, ClickMaterial m, int copies)
+    {
+        // Simple token replacement; keep template free to change layout outside the app
+        string date = header.DT_RICHIESTA?.ToString("yy/MM/dd") ?? string.Empty;
+        string time = header.DT_RICHIESTA?.ToString("HH:mm") ?? string.Empty;
+
+        return tpl
+            .Replace("{{COPIES}}", copies.ToString())
+            .Replace("{{DISEGNO}}", Safe(m.DISEGNO))
+            .Replace("{{TARGET}}", Safe(header.TARGET))
+            .Replace("{{PDU}}", Safe(m.PDU))
+            .Replace("{{MDR}}", Safe(m.MDR))
+            .Replace("{{QTA}}", m.QTA?.ToString("N0") ?? string.Empty)
+            .Replace("{{DATE}}", date)
+            .Replace("{{TIME}}", time)
+            .Replace("{{TD}}", Safe(m.TD));
+    }
+
+    private static string Safe(string? s) => (s ?? string.Empty).Replace("^", string.Empty).Replace("~", string.Empty);
+
+    private static string BuildZplDefault(ClickHeader header, ClickMaterial m, int copies)
+    {
+        var date = header.DT_RICHIESTA?.ToString("yy/MM/dd") ?? string.Empty;
+        var time = header.DT_RICHIESTA?.ToString("HH:mm") ?? string.Empty;
+
+        var sb = new StringBuilder();
+        sb.AppendLine("^XA");
+        sb.AppendLine("^PR5");
+        sb.AppendLine($"^PQ{copies}");
+        sb.AppendLine("^CF0,40");
+        sb.AppendLine("^FO50,40^FDPN:^FS");
+        sb.AppendLine($"^FO200,40^FD{Safe(m.DISEGNO)}^FS");
+        if (!string.IsNullOrWhiteSpace(m.DISEGNO))
+        {
+            sb.AppendLine("^BY2,2,60");
+            sb.AppendLine($"^FO200,80^BCN,60,Y,N,N^FD{Safe(m.DISEGNO)}^FS");
+        }
+        sb.AppendLine("^CF0,28");
+        sb.AppendLine("^FO50,160^FDFabricante:^FS");
+        sb.AppendLine($"^FO200,160^FD{Safe(header.TARGET)}^FS");
+        sb.AppendLine($"^FO50,200^FDPDU:^FS^FO200,200^FD{Safe(m.PDU)}^FS");
+        sb.AppendLine($"^FO600,200^FDMDR:^FS^FO740,200^FD{Safe(m.MDR)}^FS");
+        sb.AppendLine($"^FO950,200^FDQTD:^FS^FO1050,200^FD{(m.QTA?.ToString("N0") ?? "")}^FS");
+        sb.AppendLine($"^FO50,240^FDData:^FS^FO200,240^FD{date}^FS");
+        sb.AppendLine($"^FO600,240^FDHora:^FS^FO740,240^FD{time}^FS");
+        sb.AppendLine($"^FO50,280^FDTD:^FS^FO200,280^FD{Safe(m.TD)}^FS");
+        if (!string.IsNullOrWhiteSpace(m.TD))
+        {
+            sb.AppendLine("^BY2,2,80");
+            sb.AppendLine($"^FO200,320^BCN,80,Y,N,N^FD{Safe(m.TD)}^FS");
+        }
+        sb.AppendLine("^XZ");
+        return sb.ToString();
+    }
+
+    private static async Task SendRawAsync(string host, int port, string zpl, CancellationToken ct)
+    {
+        using var client = new TcpClient();
+        await client.ConnectAsync(host, port, ct);
+        await using var stream = client.GetStream();
+        var bytes = Encoding.ASCII.GetBytes(zpl);
+        await stream.WriteAsync(bytes, 0, bytes.Length, ct);
+        await stream.FlushAsync(ct);
+    }
+}

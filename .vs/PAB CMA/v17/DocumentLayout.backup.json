@@ -1,0 +1,530 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\DEV\\PAB CMA\\PAB CMA\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\db\\01_schema.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:db\\01_schema.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\web\\webapimodule.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:web\\webapimodule.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\worker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:worker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\printing\\template.zpl||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:printing\\template.zpl||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\clickrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:clickrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\wwwroot\\js\\main.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}|",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:wwwroot\\js\\main.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\wwwroot\\chamadas.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:wwwroot\\chamadas.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\wwwroot\\vendor\\tailwindcss.min.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}|",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:wwwroot\\vendor\\tailwindcss.min.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\pab cma.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:pab cma.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\wwwroot\\login.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:wwwroot\\login.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\wwwroot\\config.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:wwwroot\\config.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\wwwroot\\scan.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:wwwroot\\scan.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\wwwroot\\partials\\header.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:wwwroot\\partials\\header.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\wwwroot\\partials\\footer.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:wwwroot\\partials\\footer.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\wwwroot\\js\\header.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}|",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:wwwroot\\js\\header.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\fileingestionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:fileingestionservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\ingestionoptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:ingestionoptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\domain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:domain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\printingoptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:printingoptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\dataaccess.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:dataaccess.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\filemover.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:filemover.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\web\\webappbuilder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:web\\webappbuilder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\web\\printerconfigapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:web\\printerconfigapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\wwwroot\\css\\styles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:wwwroot\\css\\styles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\wwwroot\\img\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:wwwroot\\img\\.gitkeep||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\db\\01_schema.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:db\\01_schema.sql||{CC5D8DF0-88F4-4BB2-9DBB-B48CEE65C30A}|CodeFrame"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\printing\\printerconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:printing\\printerconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|c:\\dev\\pab cma\\pab cma\\printing\\zebrazpllabelprinter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{750498B9-0A91-48D0-932B-8AC9433118B0}|PAB CMA.csproj|solutionrelative:printing\\zebrazpllabelprinter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "ZebraZplLabelPrinter.cs",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\Printing\\ZebraZplLabelPrinter.cs",
+              "RelativeDocumentMoniker": "Printing\\ZebraZplLabelPrinter.cs",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\Printing\\ZebraZplLabelPrinter.cs",
+              "RelativeToolTip": "Printing\\ZebraZplLabelPrinter.cs",
+              "ViewState": "AgIAAAoBAAAAAAAAAEBVwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-05T14:21:25.594Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "PrinterConfig.cs",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\Printing\\PrinterConfig.cs",
+              "RelativeDocumentMoniker": "Printing\\PrinterConfig.cs",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\Printing\\PrinterConfig.cs",
+              "RelativeToolTip": "Printing\\PrinterConfig.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAABOwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-05T14:20:54.052Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "template.zpl",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\Printing\\template.zpl",
+              "RelativeDocumentMoniker": "Printing\\template.zpl",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\Printing\\template.zpl",
+              "RelativeToolTip": "Printing\\template.zpl",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-08-28T12:25:52.029Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Worker.cs",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\Worker.cs",
+              "RelativeDocumentMoniker": "Worker.cs",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\Worker.cs",
+              "RelativeToolTip": "Worker.cs",
+              "ViewState": "AgIAALsAAAAAAAAAAAAAANYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T19:56:39.481Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAIsAAAAAAAAAAAAuwCoAAABPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T19:55:42.265Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "login.html",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\login.html",
+              "RelativeDocumentMoniker": "wwwroot\\login.html",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\login.html",
+              "RelativeToolTip": "wwwroot\\login.html",
+              "ViewState": "AgIAACkAAAAAAAAAAAASwD8AAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-08-29T17:38:53.655Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ClickRepository.cs",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\ClickRepository.cs",
+              "RelativeDocumentMoniker": "ClickRepository.cs",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\ClickRepository.cs",
+              "RelativeToolTip": "ClickRepository.cs",
+              "ViewState": "AgIAAJcAAAAAAAAAAAAAAJcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T19:57:12.078Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "01_schema.sql ",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\db\\01_schema.sql",
+              "RelativeDocumentMoniker": "db\\01_schema.sql",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\db\\01_schema.sql",
+              "RelativeToolTip": "db\\01_schema.sql",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2025-08-21T19:57:44.282Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "PAB CMA.csproj",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\PAB CMA.csproj",
+              "RelativeDocumentMoniker": "PAB CMA.csproj",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\PAB CMA.csproj",
+              "RelativeToolTip": "PAB CMA.csproj",
+              "ViewState": "AgIAACsAAAAAAAAAAAASwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-08-21T19:55:33.746Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-08-21T19:57:28.608Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "WebApiModule.cs",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\Web\\WebApiModule.cs",
+              "RelativeDocumentMoniker": "Web\\WebApiModule.cs",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\Web\\WebApiModule.cs",
+              "RelativeToolTip": "Web\\WebApiModule.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-28T12:11:30.965Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "main.js",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\js\\main.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\main.js",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\js\\main.js",
+              "RelativeToolTip": "wwwroot\\js\\main.js",
+              "ViewState": "AgIAABQBAAAAAAAAAAAawCkBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-08-31T00:14:01.351Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "tailwindcss.min.js",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\vendor\\tailwindcss.min.js",
+              "RelativeDocumentMoniker": "wwwroot\\vendor\\tailwindcss.min.js",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\vendor\\tailwindcss.min.js",
+              "RelativeToolTip": "wwwroot\\vendor\\tailwindcss.min.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-09-10T19:37:43.941Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "config.html",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\config.html",
+              "RelativeDocumentMoniker": "wwwroot\\config.html",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\config.html",
+              "RelativeToolTip": "wwwroot\\config.html",
+              "ViewState": "AgIAAJwBAAAAAAAAACBjwKQBAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-08-29T15:00:44.152Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\index.html",
+              "RelativeDocumentMoniker": "wwwroot\\index.html",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\index.html",
+              "RelativeToolTip": "wwwroot\\index.html",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAvwBwAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-09-16T18:06:28.254Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "chamadas.html",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\chamadas.html",
+              "RelativeDocumentMoniker": "wwwroot\\chamadas.html",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\chamadas.html",
+              "RelativeToolTip": "wwwroot\\chamadas.html",
+              "ViewState": "AgIAAG0AAAAAAAAAAAAiwJEAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-08-29T15:15:29.709Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "styles.css",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\css\\styles.css",
+              "RelativeDocumentMoniker": "wwwroot\\css\\styles.css",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\css\\styles.css",
+              "RelativeToolTip": "wwwroot\\css\\styles.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-08-31T00:14:12.563Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "scan.html",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\scan.html",
+              "RelativeDocumentMoniker": "wwwroot\\scan.html",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\scan.html",
+              "RelativeToolTip": "wwwroot\\scan.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFoAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-08-28T18:07:32.719Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "footer.html",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\partials\\footer.html",
+              "RelativeDocumentMoniker": "wwwroot\\partials\\footer.html",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\partials\\footer.html",
+              "RelativeToolTip": "wwwroot\\partials\\footer.html",
+              "ViewState": "AgIAAAEAAAAAAAAAAEBVwAUAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-08-31T01:57:04.91Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "header.js",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\js\\header.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\header.js",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\js\\header.js",
+              "RelativeToolTip": "wwwroot\\js\\header.js",
+              "ViewState": "AgIAADwAAAAAAAAAAAAAADwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-08-29T15:22:15.24Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "header.html",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\partials\\header.html",
+              "RelativeDocumentMoniker": "wwwroot\\partials\\header.html",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\partials\\header.html",
+              "RelativeToolTip": "wwwroot\\partials\\header.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2025-08-29T15:22:26.491Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "README.md",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\README.md",
+              "RelativeDocumentMoniker": "README.md",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\README.md",
+              "RelativeToolTip": "README.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2025-08-31T00:16:11.457Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": ".gitkeep",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\img\\.gitkeep",
+              "RelativeDocumentMoniker": "wwwroot\\img\\.gitkeep",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\wwwroot\\img\\.gitkeep",
+              "RelativeToolTip": "wwwroot\\img\\.gitkeep",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2025-08-31T00:53:23.151Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "FileIngestionService.cs",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\FileIngestionService.cs",
+              "RelativeDocumentMoniker": "FileIngestionService.cs",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\FileIngestionService.cs",
+              "RelativeToolTip": "FileIngestionService.cs",
+              "ViewState": "AgIAAIEAAAAAAAAAAEBVwIUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T19:57:16.779Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Domain.cs",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\Domain.cs",
+              "RelativeDocumentMoniker": "Domain.cs",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\Domain.cs",
+              "RelativeToolTip": "Domain.cs",
+              "ViewState": "AgIAAGkAAAAAAAAAAABgwAoAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T19:56:53.714Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "IngestionOptions.cs",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\IngestionOptions.cs",
+              "RelativeDocumentMoniker": "IngestionOptions.cs",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\IngestionOptions.cs",
+              "RelativeToolTip": "IngestionOptions.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T19:56:44.302Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "PrintingOptions.cs",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\PrintingOptions.cs",
+              "RelativeDocumentMoniker": "PrintingOptions.cs",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\PrintingOptions.cs",
+              "RelativeToolTip": "PrintingOptions.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAIBXwA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-28T11:59:47.495Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "DataAccess.cs",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\DataAccess.cs",
+              "RelativeDocumentMoniker": "DataAccess.cs",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\DataAccess.cs",
+              "RelativeToolTip": "DataAccess.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T20:01:49.908Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "PrinterConfigApi.cs",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\Web\\PrinterConfigApi.cs",
+              "RelativeDocumentMoniker": "Web\\PrinterConfigApi.cs",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\Web\\PrinterConfigApi.cs",
+              "RelativeToolTip": "Web\\PrinterConfigApi.cs",
+              "ViewState": "AgIAAEIAAAAAAAAAAABRwEUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-28T12:44:23.737Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "WebAppBuilder.cs",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\Web\\WebAppBuilder.cs",
+              "RelativeDocumentMoniker": "Web\\WebAppBuilder.cs",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\Web\\WebAppBuilder.cs",
+              "RelativeToolTip": "Web\\WebAppBuilder.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAABRwBkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-28T12:11:36.957Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "FileMover.cs",
+              "DocumentMoniker": "C:\\DEV\\PAB CMA\\PAB CMA\\FileMover.cs",
+              "RelativeDocumentMoniker": "FileMover.cs",
+              "ToolTip": "C:\\DEV\\PAB CMA\\PAB CMA\\FileMover.cs",
+              "RelativeToolTip": "FileMover.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-21T19:57:24.115Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

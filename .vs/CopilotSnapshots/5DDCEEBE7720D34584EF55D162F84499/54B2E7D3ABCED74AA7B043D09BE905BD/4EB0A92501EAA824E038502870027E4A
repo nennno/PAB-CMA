@@ -1,0 +1,7 @@
+﻿namespace PAB.CMA;
+
+public class IngestionOptions
+{
+    public string WatchFolder { get; set; } = "Ingestion:WatchFolder"; // Will be bound from config
+    public int ScanIntervalSeconds { get; set; } = 5;
+}
